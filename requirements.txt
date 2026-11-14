@@ -1,0 +1,14 @@
+# Evaluation pipeline (melanoma_eval)
+torch
+torchvision
+scikit-learn
+scipy
+numpy
+pandas
+pillow
+opencv-python-headless
+matplotlib
+pytest
+
+# Instrument control (scanner.py); real acquisition also needs the NI-DAQmx driver
+nidaqmx

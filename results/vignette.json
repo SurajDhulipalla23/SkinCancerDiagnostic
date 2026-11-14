@@ -1,0 +1,164 @@
+{
+  "vignette_rate": {
+    "train_benign": 0.003034547152194211,
+    "train_malignant": 0.2772554002541296,
+    "val_benign": 0.0028011204481792717,
+    "val_malignant": 0.2896341463414634,
+    "test_benign": 0.006,
+    "test_malignant": 0.408
+  },
+  "models": {
+    "linear_probe": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9787418015986882,
+        "auroc_without_vignetted": {
+          "value": 0.9701770989053383,
+          "low": 0.9600387213137475,
+          "high": 0.9793467338116166
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.8581081081081081
+        },
+        "auroc_all": 0.9654840000000001,
+        "auroc_without_vignetted": {
+          "value": 0.9426763282397085,
+          "low": 0.9244989611240746,
+          "high": 0.9586580836069745
+        }
+      }
+    },
+    "simple_cnn": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9807999419279907,
+        "auroc_without_vignetted": {
+          "value": 0.9740319236147947,
+          "low": 0.9661981993968854,
+          "high": 0.9813338237589216
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 0.9950980392156863
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.8547297297297297
+        },
+        "auroc_all": 0.9676879999999999,
+        "auroc_without_vignetted": {
+          "value": 0.9464489640545979,
+          "low": 0.9282830682913373,
+          "high": 0.9608064055904215
+        }
+      },
+      "add_vignette_to_benign": {
+        "n": 497,
+        "flagged_malignant_original": 0.10462776659959759,
+        "flagged_malignant_radius_0.55": 0.9899396378269618,
+        "flagged_malignant_radius_0.46": 1.0,
+        "flagged_malignant_radius_0.38": 1.0
+      },
+      "crop_centre": {
+        "crop_fraction": 0.6,
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity_original": 0.9950980392156863,
+          "sensitivity_cropped": 0.9754901960784313
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity_original": 0.8547297297297297,
+          "sensitivity_cropped": 0.9324324324324325
+        },
+        "benign_plain": {
+          "n": 497,
+          "flagged_malignant_original": 0.10462776659959759,
+          "flagged_malignant_cropped": 0.6257545271629779
+        }
+      }
+    },
+    "resnet18": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9904714934754391,
+        "auroc_without_vignetted": {
+          "value": 0.9867085402903024,
+          "low": 0.9817812803886792,
+          "high": 0.9910227194363025
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 0.9950980392156863
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.8445945945945946
+        },
+        "auroc_all": 0.98086,
+        "auroc_without_vignetted": {
+          "value": 0.968690521507423,
+          "low": 0.9572376566902775,
+          "high": 0.9780536216710886
+        }
+      },
+      "add_vignette_to_benign": {
+        "n": 497,
+        "flagged_malignant_original": 0.060362173038229376,
+        "flagged_malignant_radius_0.55": 0.7243460764587525,
+        "flagged_malignant_radius_0.46": 0.9919517102615694,
+        "flagged_malignant_radius_0.38": 1.0
+      },
+      "crop_centre": {
+        "crop_fraction": 0.6,
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity_original": 0.9950980392156863,
+          "sensitivity_cropped": 0.9950980392156863
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity_original": 0.8445945945945946,
+          "sensitivity_cropped": 0.9256756756756757
+        },
+        "benign_plain": {
+          "n": 497,
+          "flagged_malignant_original": 0.060362173038229376,
+          "flagged_malignant_cropped": 0.22132796780684105
+        }
+      }
+    }
+  }
+}

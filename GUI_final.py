@@ -189,8 +189,6 @@ class GUIApp:
         irregular = 0
         
         image = self.load_imageCalc(filen)
-        # image_path = '/Users/surajdhulipalla/Documents/SeniorSpring/BME436/GalvoSoftware/SkinCancerDiagnostic/melanoma_cancer_dataset/test/malignant/melanoma_10106.jpg'
-        # image = self.load_imageCalc(image_path)
         preprocessed_image = self.preprocess_image(image)
         segmented_image = self.segment_image(preprocessed_image)
         edges = self.detect_edges(segmented_image)
