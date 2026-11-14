@@ -6,3 +6,4 @@ melanoma_cancer_dataset/
 data/
 runs/
 manifest*.csv
+.vscode/

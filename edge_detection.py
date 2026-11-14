@@ -145,39 +145,31 @@ def process_images_from_folder(folder_path, type = "malignant"):
                     circularities.append(circularity)
     return circularities, regular, irregular
 
-# Paths to the folders
-path_malignant = '/Users/surajdhulipalla/Documents/SeniorSpring/BME436/GalvoSoftware/SkinCancerDiagnostic/melanoma_cancer_dataset/test/malignant/'
-path_benign = '/Users/surajdhulipalla/Documents/SeniorSpring/BME436/GalvoSoftware/SkinCancerDiagnostic/melanoma_cancer_dataset/test/benign/'
+def main():
+    """Compare lesion circularity between a folder of malignant and a folder of benign images."""
+    import argparse
 
-# Process images and compute statistics
-circularities_malignant, regular_malignant, irregular_malignant = process_images_from_folder(path_malignant, "malignant")
-circularities_benign, regular_benign, irregular_benign = process_images_from_folder(path_benign, "benign")
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument("--malignant-dir", default="melanoma_cancer_dataset/test/malignant")
+    parser.add_argument("--benign-dir", default="melanoma_cancer_dataset/test/benign")
+    args = parser.parse_args()
 
-mean_circularity_malignant = np.mean(circularities_malignant)
-std_dev_circularity_malignant = np.std(circularities_malignant)
-mean_circularity_benign = np.mean(circularities_benign)
-std_dev_circularity_benign = np.std(circularities_benign)
+    circularities_malignant, regular_malignant, irregular_malignant = process_images_from_folder(args.malignant_dir, "malignant")
+    circularities_benign, regular_benign, irregular_benign = process_images_from_folder(args.benign_dir, "benign")
 
-print("Malignant Lesions:")
-print("Number of Regular = {} and Number of Irregular = {}".format(regular_malignant, irregular_malignant))
-print(f"Mean Circularity: {mean_circularity_malignant}")
-print(f"Standard Deviation of Circularity: {std_dev_circularity_malignant}")
+    print("Malignant Lesions:")
+    print("Number of Regular = {} and Number of Irregular = {}".format(regular_malignant, irregular_malignant))
+    print(f"Mean Circularity: {np.mean(circularities_malignant)}")
+    print(f"Standard Deviation of Circularity: {np.std(circularities_malignant)}")
 
-print("Benign Lesions:")
-print("Number of Regular = {} and Number of Irregular = {}".format(regular_benign, irregular_benign))
-print(f"Mean Circularity: {mean_circularity_benign}")
-print(f"Standard Deviation of Circularity: {std_dev_circularity_benign}")
+    print("Benign Lesions:")
+    print("Number of Regular = {} and Number of Irregular = {}".format(regular_benign, irregular_benign))
+    print(f"Mean Circularity: {np.mean(circularities_benign)}")
+    print(f"Standard Deviation of Circularity: {np.std(circularities_benign)}")
 
-# plt.hist(circularities_malignant, bins = 20)
-plt.hist(circularities_benign, bins = 20)
-plt.show()
+    plt.hist(circularities_benign, bins=20)
+    plt.show()
 
-# Main workflow
-# image_path = '/Users/surajdhulipalla/Documents/SeniorSpring/BME436/GalvoSoftware/SkinCancerDiagnostic/melanoma_cancer_dataset/test/malignant/melanoma_10106.jpg'
-# image = load_image(image_path)
-# preprocessed_image = preprocess_image(image)
-# segmented_image = segment_image(preprocessed_image)
-# edges = detect_edges(segmented_image)
-# edge_type = analyze_edges(edges, image)
-# plot_results(image, edges)
-# print(f"The edges are classified as: {edge_type}")
+
+if __name__ == "__main__":
+    main()
