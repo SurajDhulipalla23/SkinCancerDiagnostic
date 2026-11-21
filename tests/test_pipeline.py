@@ -19,7 +19,7 @@ def test_full_pipeline_on_synthetic_lesions(image_root, tmp_path):
     train.run(
         argparse.Namespace(
             model="simple_cnn", out=str(tmp_path / "simple_cnn"), image_size=64, epochs=2, patience=2,
-            batch_size=16, lr=1e-3, weight_decay=0.0, seed=0, augment=True, **common,
+            batch_size=16, lr=1e-3, weight_decay=0.0, seed=0, augment=True, ring_augment=0.3, **common,
         )
     )
 

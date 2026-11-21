@@ -36,6 +36,7 @@ Test set: 1000 images, 500 malignant. Brackets are 95% bootstrap intervals, resa
 | linear_probe | 0.965 (0.954-0.975) | 0.973 (0.965-0.981) | 0.916 (0.883-0.939) | 0.758 (0.652-0.860) | 0.916 / 0.898 | 0.027 | 0.031 |
 | simple_cnn | 0.968 (0.958-0.977) | 0.975 (0.967-0.982) | 0.910 (0.883-0.935) | 0.794 (0.629-0.858) | 0.912 / 0.894 | 0.048 | 0.034 |
 | resnet18 | 0.981 (0.974-0.987) | 0.984 (0.978-0.989) | 0.932 (0.903-0.956) | 0.864 (0.805-0.912) | 0.906 / 0.936 | 0.040 | 0.030 |
+| resnet18_ring | 0.981 (0.974-0.987) | 0.984 (0.978-0.989) | 0.944 (0.919-0.965) | 0.888 (0.827-0.933) | 0.932 / 0.918 | 0.035 | 0.021 |
 
 The validation threshold targets 95% sensitivity on the validation split and is applied unchanged to the test set. ECE calibrated is after Platt scaling fitted on validation.
 
@@ -50,6 +51,7 @@ The validation threshold targets 95% sensitivity on the validation split and is 
   test. Validation AUROC was also about 0.01 higher than test for every model, so the shipped
   test folder is harder than a split carved from the training folder.
 * 16 training images near-duplicate a test image (7 are identical) and are excluded.
+* `resnet18_ring` is `resnet18` trained with ring augmentation, described below.
 
 Limits: one seed per model, one dataset with balanced classes, no external test set, and no
 lesion or patient ids. `simple_cnn` here uses AdamW with a cosine schedule and early stopping,
@@ -57,7 +59,7 @@ where the notebook used Adam at a fixed rate.
 
 ### Distribution shift and shortcuts
 
-The headline numbers above overstate how well these models read lesions. Details are in
+The first four models lean on an imaging artifact. Details are in
 `results/shift.json` and `results/vignette.json`.
 
 **The validation-to-test gap is real but small.** Resampling both sets and re-choosing the
@@ -85,17 +87,48 @@ none, and changing nothing else:
 | simple_cnn | 10.5% | 100% |
 | resnet18 | 6.0% | 99.2% |
 
-![Benign lesions before and after a synthetic dark ring](results/vignette_examples.png)
+![Benign lesions before and after a synthetic dark ring, resnet18](results/vignette_examples_resnet18.png)
 
-**Without the artifact the models are weaker than they look.** At the validation-chosen
-threshold, test sensitivity is 99.5-100% on malignant images with the ring and 84.5-85.8% on
-those without. Removing ringed images drops test AUROC from 0.981 to 0.969 (0.957-0.978) for
-resnet18 and from 0.968 to 0.946 (0.928-0.961) for simple_cnn.
+**Ring-free images give the conservative numbers.** At the validation-chosen threshold, test
+sensitivity is 99.5-100% on malignant images with the ring and 84.5-85.8% on those without.
+Removing ringed images drops test AUROC from 0.981 to 0.969 (0.957-0.978) for resnet18 and
+from 0.968 to 0.946 (0.928-0.961) for simple_cnn.
 
-Not settled: cropping the centre to remove the ring leaves ringed melanomas detected, but the
-same crop on benign images raises the malignant call rate from 6% to 22% (resnet18), so the
-models also react to how large a lesion appears in frame and the crop test cannot isolate the
-ring. Nothing here has been tried as a fix yet.
+#### Fix: equalise the ring across classes
+
+`--ring-augment 0.3` paints a synthetic ring (random radius, edge softness and centre) onto
+training images so that both classes show a ring equally often: 30% of ring-free malignant
+images, and enough benign images (about 49%) to match the malignant class's real plus
+synthetic rate. The ring then carries no information about the label.
+
+| Benign test images called malignant (n = 497) | resnet18 | resnet18_ring |
+|---|---|---|
+| No ring | 6.0% | 7.8% |
+| Synthetic ring added | 99.2% | 8.0% |
+| Real ring transplanted from a ringed melanoma (mean of 5 donors, range) | 79.3% (22.9-99.4%) | 6.9% (5.4-8.7%) |
+
+![The same lesions scored by the ring-augmented model](results/vignette_examples_resnet18_ring.png)
+
+| Test AUROC | resnet18 | resnet18_ring | Paired change (95% interval) |
+|---|---|---|---|
+| All images | 0.981 | 0.981 | +0.000 (-0.002 to +0.003) |
+| Ring-free images | 0.969 | 0.969 | +0.001 (-0.004 to +0.006) |
+
+The fix removes the shortcut at no cost in AUROC. It does not make the model better at
+ring-free lesions.
+
+Not settled:
+
+* `resnet18_ring` ignores added rings yet still detects all 204 ringed test melanomas. Those
+  lesions may simply be easy, or the model may use other traits of that image source (colour,
+  magnification) that this dataset cannot separate. So the ring-free AUROC is a conservative
+  estimate, not proof that the original 0.981 was inflated.
+* Cropping the centre raises the malignant call rate on benign images from 6% to 22%
+  (resnet18) and from 8% to 34% (resnet18_ring), so the models also react to how large a lesion
+  appears in frame. This is not addressed.
+* A hard-edged, off-centre synthetic ring moves both models only to about 13%, so the original
+  shortcut is specific to rings that look like real ones.
+* One seed per model.
 
 ### Method
 
@@ -134,10 +167,15 @@ python -m melanoma_eval.baselines linear_probe --manifest manifest.csv --root $D
 python -m melanoma_eval.train --model simple_cnn --image-size 256 --no-augment --epochs 10 \
     --manifest manifest.csv --root $D --out runs/simple_cnn
 python -m melanoma_eval.train --model resnet18 --manifest manifest.csv --root $D --out runs/resnet18
-python -m melanoma_eval.evaluate runs/circularity runs/linear_probe runs/simple_cnn runs/resnet18 --out resultspython -m melanoma_eval.shift --manifest manifest.csv --root $D \
+python -m melanoma_eval.train --model resnet18 --ring-augment 0.3 --manifest manifest.csv --root $D \
+    --out runs/resnet18_ring
+python -m melanoma_eval.evaluate runs/circularity runs/linear_probe runs/simple_cnn runs/resnet18 \
+    runs/resnet18_ring --out results
+python -m melanoma_eval.shift --manifest manifest.csv --root $D \
     --runs runs/linear_probe runs/simple_cnn runs/resnet18 --out results
 python -m melanoma_eval.vignette --manifest manifest.csv --root $D \
-    --runs runs/linear_probe runs/simple_cnn runs/resnet18 --figure-run runs/resnet18 --out results
+    --runs runs/resnet18 runs/resnet18_ring runs/simple_cnn runs/linear_probe \
+    --figure-runs runs/resnet18 runs/resnet18_ring --out results
 ```
 
 `results/` then holds `results.md` (the comparison table), `results.json` and `curves.png`.

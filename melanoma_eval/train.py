@@ -29,6 +29,7 @@ from sklearn.metrics import roc_auc_score
 from torch.utils.data import DataLoader, Dataset
 from torchvision import models, transforms
 
+from .artifacts import DARK_CORNER, corner_brightness_all, random_vignette, ring_probabilities
 from .data import load_manifest
 
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
@@ -36,17 +37,27 @@ IMAGENET_STD = [0.229, 0.224, 0.225]
 
 
 class ManifestDataset(Dataset):
-    def __init__(self, df: pd.DataFrame, root: str | Path, transform):
+    """Images and labels from manifest rows.
+
+    `ring_probability` gives each row's chance of having a synthetic dermatoscope
+    ring painted on before the transform (training only).
+    """
+
+    def __init__(self, df: pd.DataFrame, root: str | Path, transform, ring_probability=None):
         self.paths = [Path(root) / p for p in df["path"]]
         self.labels = df["label"].to_numpy(dtype=np.float32)
         self.transform = transform
+        self.ring_probability = ring_probability
 
     def __len__(self) -> int:
         return len(self.paths)
 
     def __getitem__(self, i: int):
         with Image.open(self.paths[i]) as im:
-            return self.transform(im.convert("RGB")), self.labels[i]
+            im = im.convert("RGB")
+        if self.ring_probability is not None and float(torch.rand(1)) < self.ring_probability[i]:
+            im = random_vignette(im)
+        return self.transform(im), self.labels[i]
 
 
 def eval_transform(image_size: int):
@@ -142,10 +153,19 @@ def run(args: argparse.Namespace) -> dict:
         if part["label"].nunique() < 2:
             raise ValueError(f"split {name!r} needs both classes, has {len(part)} rows")
 
+    ring = None
+    if args.ring_augment > 0:
+        # Equalise how often each class shows a dermatoscope ring, so it stops predicting the label.
+        paths = [Path(args.root) / p for p in parts["train"]["path"]]
+        has_ring = corner_brightness_all(paths) < DARK_CORNER
+        ring = ring_probabilities(parts["train"]["label"].to_numpy(), has_ring, args.ring_augment)
+        print(f"ring augmentation: {has_ring.mean():.1%} of training images already ringed, "
+              f"adding to {ring.mean():.1%} more per epoch")
+
     def loader(split: str, train: bool) -> DataLoader:
         tf = train_transform(args.image_size, args.augment) if train else eval_transform(args.image_size)
         return DataLoader(
-            ManifestDataset(parts[split], args.root, tf),
+            ManifestDataset(parts[split], args.root, tf, ring if train else None),
             batch_size=args.batch_size,
             shuffle=train,
             num_workers=args.workers,
@@ -226,6 +246,9 @@ def main() -> None:
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--ring-augment", type=float, default=0.0,
+                        help="chance of painting a synthetic ring on a ring-free malignant training image; "
+                             "benign images get proportionally more so both classes are ringed equally often")
     parser.add_argument("--no-augment", dest="augment", action="store_false")
     parser.add_argument("--no-pretrained", dest="pretrained", action="store_false")
     run(parser.parse_args())
