@@ -1,0 +1,642 @@
+{
+  "vignette_rate": {
+    "train_benign": 0.003034547152194211,
+    "train_malignant": 0.2772554002541296,
+    "val_benign": 0.0028011204481792717,
+    "val_malignant": 0.2896341463414634,
+    "test_benign": 0.006,
+    "test_malignant": 0.408
+  },
+  "models": {
+    "resnet18": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9904714934754391,
+        "auroc_without_vignetted": {
+          "value": 0.9867085402903024,
+          "low": 0.9817812803886792,
+          "high": 0.9910227194363025
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 0.9950980392156863
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.8445945945945946
+        },
+        "auroc_all": 0.98086,
+        "auroc_without_vignetted": {
+          "value": 0.968690521507423,
+          "low": 0.9572376566902775,
+          "high": 0.9780536216710886
+        }
+      },
+      "add_vignette_to_benign": {
+        "n": 497,
+        "flagged_malignant_original": 0.060362173038229376,
+        "flagged_malignant_radius_0.55": 0.7243460764587525,
+        "flagged_malignant_radius_0.46": 0.9919517102615694,
+        "flagged_malignant_radius_0.38": 1.0,
+        "flagged_malignant_unseen_style": 0.13279678068410464
+      },
+      "transplant_real_ring_to_benign": {
+        "n": 497,
+        "donors": 5,
+        "flagged_malignant_original": 0.060362173038229376,
+        "flagged_malignant_mean": 0.7931589537223339,
+        "flagged_malignant_min": 0.22937625754527163,
+        "flagged_malignant_max": 0.993963782696177
+      },
+      "crop_centre": {
+        "crop_fraction": 0.6,
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity_original": 0.9950980392156863,
+          "sensitivity_cropped": 0.9950980392156863
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity_original": 0.8445945945945946,
+          "sensitivity_cropped": 0.9256756756756757
+        },
+        "benign_plain": {
+          "n": 497,
+          "flagged_malignant_original": 0.060362173038229376,
+          "flagged_malignant_cropped": 0.22132796780684105
+        }
+      }
+    },
+    "resnet18_s1": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9899249333879894,
+        "auroc_without_vignetted": {
+          "value": 0.9858465544678594,
+          "low": 0.9802942576658621,
+          "high": 0.9909554437624936
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.8412162162162162
+        },
+        "auroc_all": 0.981456,
+        "auroc_without_vignetted": {
+          "value": 0.9696081896786121,
+          "low": 0.9579539641627612,
+          "high": 0.9793733013798561
+        }
+      },
+      "add_vignette_to_benign": {
+        "n": 497,
+        "flagged_malignant_original": 0.05030181086519115,
+        "flagged_malignant_radius_0.55": 0.7303822937625755,
+        "flagged_malignant_radius_0.46": 0.9979879275653923,
+        "flagged_malignant_radius_0.38": 1.0,
+        "flagged_malignant_unseen_style": 0.158953722334004
+      },
+      "transplant_real_ring_to_benign": {
+        "n": 497,
+        "donors": 5,
+        "flagged_malignant_original": 0.05030181086519115,
+        "flagged_malignant_mean": 0.8028169014084506,
+        "flagged_malignant_min": 0.1891348088531187,
+        "flagged_malignant_max": 0.9979879275653923
+      },
+      "crop_centre": {
+        "crop_fraction": 0.6,
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity_original": 1.0,
+          "sensitivity_cropped": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity_original": 0.8412162162162162,
+          "sensitivity_cropped": 0.9358108108108109
+        },
+        "benign_plain": {
+          "n": 497,
+          "flagged_malignant_original": 0.05030181086519115,
+          "flagged_malignant_cropped": 0.2796780684104628
+        }
+      }
+    },
+    "resnet18_s2": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9892460032793607,
+        "auroc_without_vignetted": {
+          "value": 0.984945387471669,
+          "low": 0.9789205697237597,
+          "high": 0.9903245436506684
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.8445945945945946
+        },
+        "auroc_all": 0.9773680000000001,
+        "auroc_without_vignetted": {
+          "value": 0.9627766599597585,
+          "low": 0.9499534993621371,
+          "high": 0.9739245853679142
+        }
+      },
+      "add_vignette_to_benign": {
+        "n": 497,
+        "flagged_malignant_original": 0.07243460764587525,
+        "flagged_malignant_radius_0.55": 0.9154929577464789,
+        "flagged_malignant_radius_0.46": 0.9959758551307847,
+        "flagged_malignant_radius_0.38": 1.0,
+        "flagged_malignant_unseen_style": 0.16297786720321933
+      },
+      "transplant_real_ring_to_benign": {
+        "n": 497,
+        "donors": 5,
+        "flagged_malignant_original": 0.07243460764587525,
+        "flagged_malignant_mean": 0.821327967806841,
+        "flagged_malignant_min": 0.2977867203219316,
+        "flagged_malignant_max": 0.9959758551307847
+      },
+      "crop_centre": {
+        "crop_fraction": 0.6,
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity_original": 1.0,
+          "sensitivity_cropped": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity_original": 0.8445945945945946,
+          "sensitivity_cropped": 0.9358108108108109
+        },
+        "benign_plain": {
+          "n": 497,
+          "flagged_malignant_original": 0.07243460764587525,
+          "flagged_malignant_cropped": 0.24949698189134809
+        }
+      }
+    },
+    "resnet18_s3": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9889172132267542,
+        "auroc_without_vignetted": {
+          "value": 0.984526450306216,
+          "low": 0.9787042385109886,
+          "high": 0.9897935761559928
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.847972972972973
+        },
+        "auroc_all": 0.9799,
+        "auroc_without_vignetted": {
+          "value": 0.9669163630431237,
+          "low": 0.9546627709400061,
+          "high": 0.9771552967425792
+        }
+      },
+      "add_vignette_to_benign": {
+        "n": 497,
+        "flagged_malignant_original": 0.07042253521126761,
+        "flagged_malignant_radius_0.55": 0.7404426559356136,
+        "flagged_malignant_radius_0.46": 0.993963782696177,
+        "flagged_malignant_radius_0.38": 0.9979879275653923,
+        "flagged_malignant_unseen_style": 0.19114688128772636
+      },
+      "transplant_real_ring_to_benign": {
+        "n": 497,
+        "donors": 5,
+        "flagged_malignant_original": 0.07042253521126761,
+        "flagged_malignant_mean": 0.786317907444668,
+        "flagged_malignant_min": 0.20321931589537223,
+        "flagged_malignant_max": 0.9959758551307847
+      },
+      "crop_centre": {
+        "crop_fraction": 0.6,
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity_original": 1.0,
+          "sensitivity_cropped": 0.9950980392156863
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity_original": 0.847972972972973,
+          "sensitivity_cropped": 0.9324324324324325
+        },
+        "benign_plain": {
+          "n": 497,
+          "flagged_malignant_original": 0.07042253521126761,
+          "flagged_malignant_cropped": 0.23943661971830985
+        }
+      }
+    },
+    "resnet18_ring": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9879265730682517,
+        "auroc_without_vignetted": {
+          "value": 0.9834233495684043,
+          "low": 0.9772533421987916,
+          "high": 0.9887319659132552
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.8851351351351351
+        },
+        "auroc_all": 0.9811679999999999,
+        "auroc_without_vignetted": {
+          "value": 0.9694790363804449,
+          "low": 0.9574332121242013,
+          "high": 0.9789770846554757
+        }
+      },
+      "add_vignette_to_benign": {
+        "n": 497,
+        "flagged_malignant_original": 0.07847082494969819,
+        "flagged_malignant_radius_0.55": 0.056338028169014086,
+        "flagged_malignant_radius_0.46": 0.08048289738430583,
+        "flagged_malignant_radius_0.38": 0.08651911468812877,
+        "flagged_malignant_unseen_style": 0.13480885311871227
+      },
+      "transplant_real_ring_to_benign": {
+        "n": 497,
+        "donors": 5,
+        "flagged_malignant_original": 0.07847082494969819,
+        "flagged_malignant_mean": 0.0688128772635815,
+        "flagged_malignant_min": 0.05432595573440644,
+        "flagged_malignant_max": 0.08651911468812877
+      },
+      "crop_centre": {
+        "crop_fraction": 0.6,
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity_original": 1.0,
+          "sensitivity_cropped": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity_original": 0.8851351351351351,
+          "sensitivity_cropped": 0.9662162162162162
+        },
+        "benign_plain": {
+          "n": 497,
+          "flagged_malignant_original": 0.07847082494969819,
+          "flagged_malignant_cropped": 0.3440643863179074
+        }
+      }
+    },
+    "resnet18_ring_s1": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9869786329165813,
+        "auroc_without_vignetted": {
+          "value": 0.9823353185128032,
+          "low": 0.9759653968496388,
+          "high": 0.9879386883426148
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.8648648648648649
+        },
+        "auroc_all": 0.981896,
+        "auroc_without_vignetted": {
+          "value": 0.9705326553918102,
+          "low": 0.9593688677602835,
+          "high": 0.9799818379817758
+        }
+      },
+      "add_vignette_to_benign": {
+        "n": 497,
+        "flagged_malignant_original": 0.06237424547283702,
+        "flagged_malignant_radius_0.55": 0.03420523138832998,
+        "flagged_malignant_radius_0.46": 0.04225352112676056,
+        "flagged_malignant_radius_0.38": 0.05432595573440644,
+        "flagged_malignant_unseen_style": 0.04426559356136821
+      },
+      "transplant_real_ring_to_benign": {
+        "n": 497,
+        "donors": 5,
+        "flagged_malignant_original": 0.06237424547283702,
+        "flagged_malignant_mean": 0.04305835010060362,
+        "flagged_malignant_min": 0.03621730382293763,
+        "flagged_malignant_max": 0.05030181086519115
+      },
+      "crop_centre": {
+        "crop_fraction": 0.6,
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity_original": 1.0,
+          "sensitivity_cropped": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity_original": 0.8648648648648649,
+          "sensitivity_cropped": 0.9527027027027027
+        },
+        "benign_plain": {
+          "n": 497,
+          "flagged_malignant_original": 0.06237424547283702,
+          "flagged_malignant_cropped": 0.2837022132796781
+        }
+      }
+    },
+    "resnet18_ring_s2": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9886823631891781,
+        "auroc_without_vignetted": {
+          "value": 0.9843275305010368,
+          "low": 0.9783395608857388,
+          "high": 0.9897542190494337
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.847972972972973
+        },
+        "auroc_all": 0.978172,
+        "auroc_without_vignetted": {
+          "value": 0.9642177388656262,
+          "low": 0.9508258098386738,
+          "high": 0.9750269399168021
+        }
+      },
+      "add_vignette_to_benign": {
+        "n": 497,
+        "flagged_malignant_original": 0.08048289738430583,
+        "flagged_malignant_radius_0.55": 0.05432595573440644,
+        "flagged_malignant_radius_0.46": 0.06438631790744467,
+        "flagged_malignant_radius_0.38": 0.07042253521126761,
+        "flagged_malignant_unseen_style": 0.12877263581488935
+      },
+      "transplant_real_ring_to_benign": {
+        "n": 497,
+        "donors": 5,
+        "flagged_malignant_original": 0.08048289738430583,
+        "flagged_malignant_mean": 0.06116700201207244,
+        "flagged_malignant_min": 0.04627766599597585,
+        "flagged_malignant_max": 0.0744466800804829
+      },
+      "crop_centre": {
+        "crop_fraction": 0.6,
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity_original": 1.0,
+          "sensitivity_cropped": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity_original": 0.847972972972973,
+          "sensitivity_cropped": 0.9358108108108109
+        },
+        "benign_plain": {
+          "n": 497,
+          "flagged_malignant_original": 0.08048289738430583,
+          "flagged_malignant_cropped": 0.25553319919517103
+        }
+      }
+    },
+    "resnet18_ring_s3": {
+      "val": {
+        "malignant_vignetted": {
+          "n": 190,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 466,
+          "sensitivity": 0.9313304721030042
+        },
+        "auroc_all": 0.9895854683336749,
+        "auroc_without_vignetted": {
+          "value": 0.9855722862516276,
+          "low": 0.9798121575928779,
+          "high": 0.9905049035921264
+        }
+      },
+      "test": {
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity": 0.8513513513513513
+        },
+        "auroc_all": 0.978808,
+        "auroc_without_vignetted": {
+          "value": 0.9653393332970798,
+          "low": 0.9536304019545595,
+          "high": 0.9754124984877898
+        }
+      },
+      "add_vignette_to_benign": {
+        "n": 497,
+        "flagged_malignant_original": 0.06841046277665996,
+        "flagged_malignant_radius_0.55": 0.05432595573440644,
+        "flagged_malignant_radius_0.46": 0.05835010060362173,
+        "flagged_malignant_radius_0.38": 0.05432595573440644,
+        "flagged_malignant_unseen_style": 0.07042253521126761
+      },
+      "transplant_real_ring_to_benign": {
+        "n": 497,
+        "donors": 5,
+        "flagged_malignant_original": 0.06841046277665996,
+        "flagged_malignant_mean": 0.0551307847082495,
+        "flagged_malignant_min": 0.052313883299798795,
+        "flagged_malignant_max": 0.05835010060362173
+      },
+      "crop_centre": {
+        "crop_fraction": 0.6,
+        "malignant_vignetted": {
+          "n": 204,
+          "sensitivity_original": 1.0,
+          "sensitivity_cropped": 1.0
+        },
+        "malignant_plain": {
+          "n": 296,
+          "sensitivity_original": 0.8513513513513513,
+          "sensitivity_cropped": 0.9391891891891891
+        },
+        "benign_plain": {
+          "n": 497,
+          "flagged_malignant_original": 0.06841046277665996,
+          "flagged_malignant_cropped": 0.23943661971830985
+        }
+      }
+    }
+  },
+  "auroc_change_vs_resnet18": {
+    "resnet18_s1": {
+      "all_test_images": {
+        "value": 0.0005960000000000409,
+        "low": -0.002048003636159637,
+        "high": 0.003228612118505964
+      },
+      "without_ringed_images": {
+        "value": 0.000917668171189101,
+        "low": -0.0031771553278595044,
+        "high": 0.004909485173664253
+      }
+    },
+    "resnet18_s2": {
+      "all_test_images": {
+        "value": -0.0034919999999998286,
+        "low": -0.006357676876669094,
+        "high": -0.0009752303117125552
+      },
+      "without_ringed_images": {
+        "value": -0.00591386154766449,
+        "low": -0.010607068576691098,
+        "high": -0.0016059084850131016
+      }
+    },
+    "resnet18_s3": {
+      "all_test_images": {
+        "value": -0.0009599999999999609,
+        "low": -0.003904110707474634,
+        "high": 0.001856986901833618
+      },
+      "without_ringed_images": {
+        "value": -0.0017741584642992914,
+        "low": -0.006594305112728729,
+        "high": 0.002847494299742075
+      }
+    },
+    "resnet18_ring": {
+      "all_test_images": {
+        "value": 0.00030799999999997496,
+        "low": -0.0023664873031645495,
+        "high": 0.0031067571888890476
+      },
+      "without_ringed_images": {
+        "value": 0.0007885148730218949,
+        "low": -0.0037278142727251856,
+        "high": 0.005539100369411098
+      }
+    },
+    "resnet18_ring_s1": {
+      "all_test_images": {
+        "value": 0.0010360000000000369,
+        "low": -0.001654025852058097,
+        "high": 0.0039099517119798
+      },
+      "without_ringed_images": {
+        "value": 0.0018421338843872537,
+        "low": -0.002750765484442014,
+        "high": 0.006518105662191142
+      }
+    },
+    "resnet18_ring_s2": {
+      "all_test_images": {
+        "value": -0.0026879999999999127,
+        "low": -0.0057796104988475094,
+        "high": 0.00018446702136526666
+      },
+      "without_ringed_images": {
+        "value": -0.004472782641796735,
+        "low": -0.009454620848897219,
+        "high": 0.000512946034217178
+      }
+    },
+    "resnet18_ring_s3": {
+      "all_test_images": {
+        "value": -0.0020519999999999428,
+        "low": -0.004869026879366409,
+        "high": 0.00045699259810187123
+      },
+      "without_ringed_images": {
+        "value": -0.0033511882103431923,
+        "low": -0.007711588828719279,
+        "high": 0.0010816968149086053
+      }
+    }
+  }
+}

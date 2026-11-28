@@ -21,18 +21,17 @@ from __future__ import annotations
 
 import argparse
 import json
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
 import torch
-from PIL import Image
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from torch.utils.data import DataLoader
 
+from .artifacts import DARK_CORNER, corner_brightness, corner_brightness_all  # noqa: F401
 from .baselines import _logistic, fit_logistic, frozen_backbone
 from .data import load_manifest
 from .metrics import (
@@ -125,21 +124,6 @@ def nearest_train_distance(features, is_train, chunk: int = 2048) -> np.ndarray:
     train, rest = f[is_train], f[~is_train]
     best = np.concatenate([(rest[i : i + chunk] @ train.T).max(axis=1) for i in range(0, len(rest), chunk)])
     return 1.0 - best
-
-
-def corner_brightness(path: str | Path, patch: float = 0.1) -> float:
-    """Mean brightness (0-1) of the four corner patches. Near zero means a dark
-    circular vignette, the signature of some dermatoscopes."""
-    with Image.open(path) as im:
-        g = np.asarray(im.convert("L"), dtype=np.float32) / 255.0
-    h, w = g.shape
-    a, b = max(1, round(patch * h)), max(1, round(patch * w))
-    return float(np.mean([g[:a, :b].mean(), g[:a, -b:].mean(), g[-a:, :b].mean(), g[-a:, -b:].mean()]))
-
-
-def corner_brightness_all(paths) -> np.ndarray:
-    with ThreadPoolExecutor() as pool:
-        return np.array(list(pool.map(corner_brightness, paths)))
 
 
 def shortcut_probe(features, df, n_boot: int = 1000) -> dict:
@@ -236,7 +220,7 @@ def main() -> None:
     parser.add_argument("--runs", nargs="*", default=[], help="run directories to test for a validation-test gap")
     parser.add_argument("--out", default="results")
     parser.add_argument("--cache", default="runs/shift_features.npz")
-    parser.add_argument("--dark-corner", type=float, default=0.15, help="corner brightness below this counts as a vignette")
+    parser.add_argument("--dark-corner", type=float, default=DARK_CORNER, help="corner brightness below this counts as a ring")
     parser.add_argument("--n-boot", type=int, default=2000)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--no-pretrained", dest="pretrained", action="store_false")
