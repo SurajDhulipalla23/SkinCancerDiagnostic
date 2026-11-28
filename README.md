@@ -53,8 +53,8 @@ The validation threshold targets 95% sensitivity on the validation split and is 
 * 16 training images near-duplicate a test image (7 are identical) and are excluded.
 * `resnet18_ring` is `resnet18` trained with ring augmentation, described below.
 
-Limits: one seed per model, one dataset with balanced classes, no external test set, and no
-lesion or patient ids. `simple_cnn` here uses AdamW with a cosine schedule and early stopping,
+Limits: one seed per model in this table, one dataset with balanced classes, no external test
+set, and no lesion or patient ids. `simple_cnn` here uses AdamW with a cosine schedule and early stopping,
 where the notebook used Adam at a fixed rate.
 
 ### Distribution shift and shortcuts
@@ -117,18 +117,41 @@ synthetic rate. The ring then carries no information about the label.
 The fix removes the shortcut at no cost in AUROC. It does not make the model better at
 ring-free lesions.
 
+**The result holds across four training seeds.** Both variants were retrained three more
+times. Seeds change the initialisation, batch order and augmentation; the splits stay fixed.
+Mean ± standard deviation with the range in brackets, and a Welch 95% interval on the
+difference ([results/seeds](results/seeds/seeds.md)):
+
+| Metric | resnet18 (4 seeds) | resnet18_ring (4 seeds) | resnet18_ring minus resnet18 |
+|---|---|---|---|
+| Test AUROC, all images | 0.980 ± 0.002 (0.977-0.981) | 0.980 ± 0.002 (0.978-0.982) | +0.000 (-0.003 to +0.003) |
+| Test AUROC, ring-free images | 0.967 ± 0.003 (0.963-0.970) | 0.967 ± 0.003 (0.964-0.971) | +0.000 (-0.005 to +0.006) |
+| Benign called malignant, no ring | 6.3% ± 1.0 (5.0-7.2%) | 7.2% ± 0.9 (6.2-8.0%) | +0.9 (-0.7 to +2.5) points |
+| Benign called malignant, synthetic ring | 99.5% ± 0.3 (99.2-99.8%) | 6.1% ± 1.6 (4.2-8.0%) | -93.4 (-95.8 to -90.9) points |
+| Benign called malignant, real ring transplanted | 80.1% ± 1.5 (78.6-82.1%) | 5.7% ± 1.1 (4.3-6.9%) | -74.4 (-76.7 to -72.0) points |
+| Benign called malignant, hard-edged off-centre ring | 16.1% ± 2.4 (13.3-19.1%) | 9.5% ± 4.4 (4.4-13.5%) | -6.7 (-13.3 to -0.0) points |
+| Benign called malignant, centre crop | 24.7% ± 2.4 (22.1-28.0%) | 28.1% ± 4.6 (23.9-34.4%) | +3.3 (-3.6 to +10.2) points |
+| Sensitivity, ring-free melanomas | 84.5% ± 0.3 (84.1-84.8%) | 86.2% ± 1.7 (84.8-88.5%) | +1.8 (-0.9 to +4.4) points |
+| Sensitivity, ringed melanomas | 99.9% ± 0.2 (99.5-100.0%) | 100.0% ± 0.0 (100.0-100.0%) | +0.1 (-0.3 to +0.5) points |
+
+Every `resnet18` seed learns the shortcut (99.2-99.8% with a synthetic ring) and no
+`resnet18_ring` seed does (4.2-8.0%). AUROC varies more between seeds (0.977 to 0.982) than
+between the two variants. The other differences between variants are within seed noise.
+
 Not settled:
 
-* `resnet18_ring` ignores added rings yet still detects all 204 ringed test melanomas. Those
-  lesions may simply be easy, or the model may use other traits of that image source (colour,
-  magnification) that this dataset cannot separate. So the ring-free AUROC is a conservative
-  estimate, not proof that the original 0.981 was inflated.
-* Cropping the centre raises the malignant call rate on benign images from 6% to 22%
-  (resnet18) and from 8% to 34% (resnet18_ring), so the models also react to how large a lesion
-  appears in frame. This is not addressed.
-* A hard-edged, off-centre synthetic ring moves both models only to about 13%, so the original
+* `resnet18_ring` ignores added rings yet still detects all 204 ringed test melanomas, on
+  every seed. Those lesions may simply be easy, or the model may use other traits of that
+  image source (colour, magnification) that this dataset cannot separate. So the ring-free
+  AUROC is a conservative estimate, not proof that the original 0.981 was inflated.
+* Cropping the centre raises the malignant call rate on benign images from 6% to 25%
+  (resnet18) and from 7% to 28% (resnet18_ring), averaged over seeds, so the models also react
+  to how large a lesion appears in frame. Ring augmentation neither causes nor fixes this.
+* A hard-edged, off-centre synthetic ring moves `resnet18` only to 16%, so the original
   shortcut is specific to rings that look like real ones.
-* One seed per model.
+* Four seeds settle the ring result. They cannot resolve differences of a point or two, such
+  as the 1.8-point gain in sensitivity on ring-free melanomas.
+* The seeds repeat training on one split. The other models have one seed each.
 
 ### Method
 
@@ -176,6 +199,20 @@ python -m melanoma_eval.shift --manifest manifest.csv --root $D \
 python -m melanoma_eval.vignette --manifest manifest.csv --root $D \
     --runs runs/resnet18 runs/resnet18_ring runs/simple_cnn runs/linear_probe \
     --figure-runs runs/resnet18 runs/resnet18_ring --out results
+
+# three more seeds of each ResNet-18 variant, then the across-seed summary
+for s in 1 2 3; do
+  python -m melanoma_eval.train --model resnet18 --seed $s --manifest manifest.csv --root $D \
+      --out runs/resnet18_s$s
+  python -m melanoma_eval.train --model resnet18 --seed $s --ring-augment 0.3 --manifest manifest.csv \
+      --root $D --out runs/resnet18_ring_s$s
+done
+python -m melanoma_eval.vignette --manifest manifest.csv --root $D --out results/seeds \
+    --runs runs/resnet18 runs/resnet18_s1 runs/resnet18_s2 runs/resnet18_s3 \
+    runs/resnet18_ring runs/resnet18_ring_s1 runs/resnet18_ring_s2 runs/resnet18_ring_s3
+python -m melanoma_eval.seeds --vignette results/seeds/vignette.json --out results/seeds \
+    --arm resnet18=resnet18,resnet18_s1,resnet18_s2,resnet18_s3 \
+    --arm resnet18_ring=resnet18_ring,resnet18_ring_s1,resnet18_ring_s2,resnet18_ring_s3
 ```
 
 `results/` then holds `results.md` (the comparison table), `results.json` and `curves.png`.
