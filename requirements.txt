@@ -1,0 +1,11 @@
+# Evaluation pipeline (melanoma_eval)
+torch
+torchvision
+scikit-learn
+scipy
+numpy
+pandas
+pillow
+opencv-python-headless
+matplotlib
+pytest
