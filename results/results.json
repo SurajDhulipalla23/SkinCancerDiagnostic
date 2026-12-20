@@ -214,5 +214,59 @@
       "brier_raw": 0.056511943244944456,
       "brier_calibrated": 0.05430019362756886
     }
+  },
+  "resnet18_ring": {
+    "n_test": 1000,
+    "n_positive": 500,
+    "auroc": {
+      "value": 0.9811679999999999,
+      "low": 0.9740895791375933,
+      "high": 0.9874292233221801
+    },
+    "auprc": {
+      "value": 0.9840358996389414,
+      "low": 0.97820413743661,
+      "high": 0.98913358906509
+    },
+    "sensitivity_at_0.90_specificity": {
+      "value": 0.944,
+      "low": 0.918686717542022,
+      "high": 0.965319170232465
+    },
+    "specificity_at_0.95_sensitivity": {
+      "value": 0.888,
+      "low": 0.8265066358511047,
+      "high": 0.9333366935483871
+    },
+    "operating_point": {
+      "chosen_on": "validation",
+      "target_sensitivity": 0.95,
+      "logit_threshold": -1.15225088596344,
+      "tp": 466,
+      "fn": 34,
+      "tn": 459,
+      "fp": 41,
+      "sensitivity": 0.932,
+      "specificity": 0.918,
+      "accuracy": 0.925,
+      "sensitivity_ci": {
+        "value": 0.932,
+        "low": 0.9089026571282575,
+        "high": 0.9539094926254181
+      },
+      "specificity_ci": {
+        "value": 0.918,
+        "low": 0.8920416154791155,
+        "high": 0.9420028942115768
+      }
+    },
+    "calibration": {
+      "scale": 0.7617157143417825,
+      "bias": -0.0237571972270544,
+      "ece_raw": 0.034800028415781475,
+      "ece_calibrated": 0.020749380179409357,
+      "brier_raw": 0.05494283181587956,
+      "brier_calibrated": 0.05312926644482654
+    }
   }
 }

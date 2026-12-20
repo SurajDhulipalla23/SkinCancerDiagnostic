@@ -2,18 +2,20 @@
 
 Some dermatoscopes leave a black ring around a circular field of view. In this
 dataset that ring is far more common on malignant images, so a model can score
-well by detecting the ring instead of the lesion. Three checks:
+well by detecting the ring instead of the lesion. Four checks:
 
 stratified      Sensitivity and AUROC with and without vignetted images, on
                 validation and test.
 add vignette    Paint a synthetic vignette onto benign test images that have
                 none. If the model reads lesions, its answers should not move.
+real ring       Transplant real rings from ringed melanoma images onto the same benign
+                images, to check the result holds beyond the synthetic ring.
 remove vignette Crop the centre of vignetted malignant test images so the ring
                 is gone, with the same crop on unvignetted images as a control.
 
 Usage:
     python -m melanoma_eval.vignette --manifest manifest.csv --root melanoma_cancer_dataset \
-        --runs runs/simple_cnn runs/resnet18 --out results
+        --runs runs/resnet18 runs/resnet18_ring --figure-runs runs/resnet18_ring --out results
 """
 
 from __future__ import annotations
@@ -24,35 +26,21 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 from sklearn.metrics import roc_auc_score
 from torch.utils.data import DataLoader
 from torchvision import transforms
 
 from .data import load_manifest
-from .metrics import bootstrap_ci, threshold_for_sensitivity
-from .shift import corner_brightness_all
+from .metrics import bootstrap_ci, resample, resampling_units, threshold_for_sensitivity
+from .artifacts import DARK_CORNER, AddVignette, TransplantRing, corner_brightness_all
 from .train import ManifestDataset, build_model, eval_transform, pick_device
 
-# Radius of the bright field as a fraction of the image side. Real vignettes in
-# the training folder span roughly 0.34 to 0.58, with a median near 0.46.
+# Radii of the bright field to test, as a fraction of the image side.
 RADII = (0.55, 0.46, 0.38)
 CROP = 0.6  # central crop that fits inside a field of radius >= 0.43
-
-
-class AddVignette:
-    """Black out everything outside a soft-edged circle."""
-
-    def __init__(self, radius: float, softness: float = 0.02):
-        self.radius, self.softness = radius, softness
-
-    def __call__(self, im: Image.Image) -> Image.Image:
-        w, h = im.size
-        r = self.radius * w
-        mask = Image.new("L", (w, h), 0)
-        ImageDraw.Draw(mask).ellipse((w / 2 - r, h / 2 - r, w / 2 + r, h / 2 + r), fill=255)
-        mask = mask.filter(ImageFilter.GaussianBlur(self.softness * w))
-        return Image.composite(im, Image.new("RGB", (w, h), (0, 0, 0)), mask)
+# A ring unlike any drawn by ring augmentation: hard-edged and well off-centre.
+UNSEEN_STYLE = AddVignette(0.42, softness=0.0, offset=(0.07, -0.05))
 
 
 class CentreCrop:
@@ -100,6 +88,25 @@ def stratified(y, logits, dark, threshold: float, groups=None, n_boot: int = 100
     }
 
 
+def paired_auroc_difference(y, scores_a, scores_b, groups=None, n_boot: int = 2000, seed: int = 0) -> dict:
+    """AUROC of b minus AUROC of a on the same images, with a paired bootstrap interval.
+
+    Resampling the same images for both models cancels the noise they share, so
+    this interval is much tighter than comparing two separate intervals.
+    """
+    y, scores_a, scores_b = map(np.asarray, (y, scores_a, scores_b))
+    rng = np.random.default_rng(seed)
+    units = resampling_units(len(y), groups)
+    diff = lambda idx: roc_auc_score(y[idx], scores_b[idx]) - roc_auc_score(y[idx], scores_a[idx])
+    draws = []
+    for _ in range(n_boot):
+        idx = resample(units, rng)
+        if y[idx].min() != y[idx].max():
+            draws.append(diff(idx))
+    low, high = np.quantile(draws, [0.025, 0.975])
+    return {"value": float(diff(np.arange(len(y)))), "low": float(low), "high": float(high)}
+
+
 def example_figure(run_dir, df, root, dark, out_path, n: int = 5, radius: float = 0.46) -> None:
     """Benign test images before and after a synthetic vignette, with the model's output."""
     import matplotlib
@@ -141,6 +148,10 @@ def run(args: argparse.Namespace) -> dict:
     malignant_dark = df[test & (label == 1) & dark]
     malignant_plain = df[test & (label == 1) & ~dark]
 
+    # Real rings to transplant: ringed malignant test images whose ring covers a typical share of the frame.
+    donors = [TransplantRing(Path(args.root) / p) for p in malignant_dark["path"]]
+    donors = [d for d in donors if 0.15 <= d.coverage <= 0.45][: args.donors]
+
     report: dict = {
         "vignette_rate": {
             f"{s}_{name}": float(dark[(split == s) & (label == k)].mean())
@@ -164,6 +175,16 @@ def run(args: argparse.Namespace) -> dict:
                 "n": len(benign_plain),
                 "flagged_malignant_original": flag(benign_plain),
                 **{f"flagged_malignant_radius_{r:.2f}": flag(benign_plain, AddVignette(r)) for r in RADII},
+                "flagged_malignant_unseen_style": flag(benign_plain, UNSEEN_STYLE),
+            }
+            real = [flag(benign_plain, donor) for donor in donors]
+            entry["transplant_real_ring_to_benign"] = {
+                "n": len(benign_plain),
+                "donors": len(donors),
+                "flagged_malignant_original": entry["add_vignette_to_benign"]["flagged_malignant_original"],
+                "flagged_malignant_mean": float(np.mean(real)),
+                "flagged_malignant_min": float(np.min(real)),
+                "flagged_malignant_max": float(np.max(real)),
             }
             entry["crop_centre"] = {
                 "crop_fraction": CROP,
@@ -185,11 +206,25 @@ def run(args: argparse.Namespace) -> dict:
             }
         report["models"][Path(run_dir).name] = entry
 
+    # Each later run against the first, on the same test images.
+    names = [Path(r).name for r in args.runs]
+    test_logits = {n: np.load(Path(r) / "predictions.npz")["test_logits"] for n, r in zip(names, args.runs)}
+    y_test, g_test, plain = label[test], df.loc[test, "group"].to_numpy(), ~dark[test]
+    report["auroc_change_vs_" + names[0]] = {
+        n: {
+            "all_test_images": paired_auroc_difference(y_test, test_logits[names[0]], test_logits[n], g_test),
+            "without_ringed_images": paired_auroc_difference(
+                y_test[plain], test_logits[names[0]][plain], test_logits[n][plain], g_test[plain]
+            ),
+        }
+        for n in names[1:]
+    }
+
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "vignette.json").write_text(json.dumps(report, indent=2))
-    if args.figure_run:
-        example_figure(args.figure_run, df, args.root, dark, out / "vignette_examples.png")
+    for figure_run in args.figure_runs:
+        example_figure(figure_run, df, args.root, dark, out / f"vignette_examples_{Path(figure_run).name}.png")
     print(json.dumps(report, indent=2))
     return report
 
@@ -200,8 +235,10 @@ def main() -> None:
     parser.add_argument("--root", required=True)
     parser.add_argument("--runs", nargs="+", required=True)
     parser.add_argument("--out", default="results")
-    parser.add_argument("--figure-run", help="run directory to illustrate in vignette_examples.png")
-    parser.add_argument("--dark-corner", type=float, default=0.15)
+    parser.add_argument("--figure-runs", nargs="*", default=[],
+                        help="run directories to illustrate, each in vignette_examples_<run>.png")
+    parser.add_argument("--donors", type=int, default=5, help="real rings to transplant onto benign images")
+    parser.add_argument("--dark-corner", type=float, default=DARK_CORNER)
     parser.add_argument("--target-sensitivity", type=float, default=0.95)
     parser.add_argument("--workers", type=int, default=4)
     run(parser.parse_args())
