@@ -2,8 +2,25 @@
 Included are the:
 * Software to control the compact506 galvanometers for our specific scan pattern synchronized with the Detector to recreate the image
 * GUI
-* Edge Detection algorithm to determine benign or malignant (not very accurat)
-* CNN trained on 10000 image dataset with 91% accuracy
+* Edge detection algorithm to call a lesion benign or malignant (near chance: AUROC 0.57, see below)
+* CNN trained on a 10,000-image dataset: 91% accuracy, AUROC 0.97 (see [Evaluating the classifier](#evaluating-the-classifier))
+
+## Instrument control
+
+`scanner.py` builds the raster waveform and acquires a frame. The galvo output and the
+detector input share one hardware sample clock and start trigger, so each pixel is the
+detector reading taken at its galvo position, and timing does not depend on Python loop speed.
+
+* `synchronized_galvo_detector.py` acquires and displays one frame.
+* `GalvoControl.py` runs the scan pattern alone, for alignment.
+* `Detector.py` reads the detector alone, unsynchronised, for checking signal level.
+
+`ScanConfig` in `scanner.py` holds the device name, resolution, voltage range, pixel rate and
+`pixel_delay`. The delay defaults to one sample and should be calibrated on a sharp-edged target
+to absorb galvo lag.
+
+This code is tested against a simulated DAQ (`tests/test_scanner.py`) and has not been run on
+the instrument since the rewrite. It needs a DAQ device with hardware-timed analog output.
 
 ## Evaluating the classifier
 
