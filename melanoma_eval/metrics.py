@@ -126,6 +126,21 @@ class Interval:
         return {"value": self.value, "low": self.low, "high": self.high}
 
 
+def resampling_units(n: int, groups=None) -> list[np.ndarray]:
+    """Index arrays that are resampled together: single rows, or whole groups."""
+    if groups is None:
+        return [np.array([i]) for i in range(n)]
+    groups = np.asarray(groups)
+    order = np.argsort(groups, kind="stable")
+    _, starts = np.unique(groups[order], return_index=True)
+    return np.split(order, starts[1:])
+
+
+def resample(units: list[np.ndarray], rng: np.random.Generator) -> np.ndarray:
+    pick = rng.integers(0, len(units), len(units))
+    return np.concatenate([units[i] for i in pick])
+
+
 def bootstrap_ci(
     metric,
     y_true,
@@ -145,19 +160,11 @@ def bootstrap_ci(
     rng = np.random.default_rng(seed)
     point = float(metric(y_true, scores))
 
-    if groups is None:
-        units = [np.array([i]) for i in range(len(y_true))]
-    else:
-        groups = np.asarray(groups)
-        order = np.argsort(groups, kind="stable")
-        _, starts = np.unique(groups[order], return_index=True)
-        units = np.split(order, starts[1:])
+    units = resampling_units(len(y_true), groups)
 
     stats = []
-    n_units = len(units)
     for _ in range(n_boot):
-        pick = rng.integers(0, n_units, n_units)
-        idx = np.concatenate([units[i] for i in pick])
+        idx = resample(units, rng)
         yb = y_true[idx]
         if yb.min() == yb.max():  # a resample with one class has no ROC
             continue

@@ -38,6 +38,48 @@ Limits: one seed per model, one dataset with balanced classes, no external test 
 lesion or patient ids. `simple_cnn` here uses AdamW with a cosine schedule and early stopping,
 where the notebook used Adam at a fixed rate.
 
+### Distribution shift and shortcuts
+
+The headline numbers above overstate how well these models read lesions. Details are in
+`results/shift.json` and `results/vignette.json`.
+
+**The validation-to-test gap is real but small.** Resampling both sets and re-choosing the
+threshold each round, validation exceeds test by about 0.01 AUROC and 0.04 sensitivity for
+every model, and every 95% interval excludes zero.
+
+**Only the malignant images differ between folders.** A classifier on frozen ResNet-50
+features cannot tell train-folder benign images from test-folder ones (AUROC 0.51, interval
+0.48-0.54) but can for malignant images (0.61, interval 0.59-0.64). Test images are no farther
+from the training set than validation images are.
+
+**The difference is a dermatoscope artifact that doubles as a label.** Some images have a
+black ring around a circular field of view:
+
+| Images with dark corners | Benign | Malignant |
+|---|---|---|
+| Train folder | 0.3% | 27.9% |
+| Test folder | 0.6% | 40.8% |
+
+**The models use it.** Painting a synthetic ring onto the 497 benign test images that have
+none, and changing nothing else:
+
+| Benign test images called malignant | Original | Ring added |
+|---|---|---|
+| simple_cnn | 10.5% | 100% |
+| resnet18 | 6.0% | 99.2% |
+
+![Benign lesions before and after a synthetic dark ring](results/vignette_examples.png)
+
+**Without the artifact the models are weaker than they look.** At the validation-chosen
+threshold, test sensitivity is 99.5-100% on malignant images with the ring and 84.5-85.8% on
+those without. Removing ringed images drops test AUROC from 0.981 to 0.969 (0.957-0.978) for
+resnet18 and from 0.968 to 0.946 (0.928-0.961) for simple_cnn.
+
+Not settled: cropping the centre to remove the ring leaves ringed melanomas detected, but the
+same crop on benign images raises the malignant call rate from 6% to 22% (resnet18), so the
+models also react to how large a lesion appears in frame and the crop test cannot isolate the
+ring. Nothing here has been tried as a fix yet.
+
 ### Method
 
 What it does differently:
@@ -75,7 +117,10 @@ python -m melanoma_eval.baselines linear_probe --manifest manifest.csv --root $D
 python -m melanoma_eval.train --model simple_cnn --image-size 256 --no-augment --epochs 10 \
     --manifest manifest.csv --root $D --out runs/simple_cnn
 python -m melanoma_eval.train --model resnet18 --manifest manifest.csv --root $D --out runs/resnet18
-python -m melanoma_eval.evaluate runs/circularity runs/linear_probe runs/simple_cnn runs/resnet18 --out results
+python -m melanoma_eval.evaluate runs/circularity runs/linear_probe runs/simple_cnn runs/resnet18 --out resultspython -m melanoma_eval.shift --manifest manifest.csv --root $D \
+    --runs runs/linear_probe runs/simple_cnn runs/resnet18 --out results
+python -m melanoma_eval.vignette --manifest manifest.csv --root $D \
+    --runs runs/linear_probe runs/simple_cnn runs/resnet18 --figure-run runs/resnet18 --out results
 ```
 
 `results/` then holds `results.md` (the comparison table), `results.json` and `curves.png`.
