@@ -7,3 +7,4 @@ data/
 runs/
 manifest*.csv
 .vscode/
+*.egg-info/
