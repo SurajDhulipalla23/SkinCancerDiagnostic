@@ -6,7 +6,8 @@ circularity   The hand-built feature from edge_detection.py (Otsu segmentation,
 linear_probe  Logistic regression on frozen ImageNet ResNet-50 features. It
               shows how much of the result comes from generic visual features.
 
-Both write the same predictions.npz as train.py.
+Both write the same predictions.npz as train.py, and the fitted model as
+model.joblib so it can score images from another dataset.
 
 Usage:
     python -m melanoma_eval.baselines circularity --manifest manifest.csv \
@@ -24,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import cv2
+import joblib
 import numpy as np
 import torch
 import torch.nn as nn
@@ -111,6 +113,22 @@ def fit_logistic(x: dict, y: dict, c_grid) -> tuple[object, float, float]:
     return best
 
 
+def featurizer(baseline: str, pretrained: bool = True, batch_size: int = 64, workers: int = 4):
+    """Function from (manifest rows, image root) to the baseline's feature matrix."""
+    if baseline == "circularity":
+        return lambda part, root: circularity_features([Path(root) / p for p in part["path"]])
+    net = frozen_backbone(pretrained)  # one network for every call
+    return lambda part, root: resnet_features(net, part, root, batch_size, workers)
+
+
+def score(run_dir: str | Path, part, root, workers: int = 4) -> np.ndarray:
+    """Logits from a saved baseline on any manifest rows, for example another dataset."""
+    run_dir = Path(run_dir)
+    config = json.loads((run_dir / "config.json").read_text())
+    features = featurizer(config["baseline"], config["pretrained"], config["batch_size"], workers)
+    return joblib.load(run_dir / "model.joblib").decision_function(features(part, root))
+
+
 def run(args: argparse.Namespace) -> dict:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -118,17 +136,17 @@ def run(args: argparse.Namespace) -> dict:
     parts = {s: df[df["split"] == s].reset_index(drop=True) for s in ("train", "val", "test")}
     y = {s: p["label"].to_numpy() for s, p in parts.items()}
 
+    features = featurizer(args.baseline, args.pretrained, args.batch_size, args.workers)
+    x = {s: features(part, args.root) for s, part in parts.items()}
     if args.baseline == "circularity":
-        x = {s: circularity_features([Path(args.root) / p for p in part["path"]]) for s, part in parts.items()}
         c_grid = [1.0]
         extra = {"missing_rate": {s: float(v[:, 1].mean()) for s, v in x.items()}}
     else:
-        net = frozen_backbone(args.pretrained)  # one network for every split
-        x = {s: resnet_features(net, part, args.root, args.batch_size, args.workers) for s, part in parts.items()}
         c_grid = [1e-3, 1e-2, 1e-1, 1.0]
         extra = {}
 
     model, c, val_auroc = fit_logistic(x, y, c_grid)
+    joblib.dump(model, out / "model.joblib")
     save_predictions(
         out,
         parts,

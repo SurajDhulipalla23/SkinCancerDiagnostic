@@ -5,6 +5,11 @@ from PIL import Image, ImageDraw
 
 def draw_lesion(rng: np.random.Generator, malignant: bool, size: int = 96) -> Image.Image:
     """A dark blob on noisy skin: round if benign, spiky if malignant."""
+    return draw_lesion_with_mask(rng, malignant, size)[0]
+
+
+def draw_lesion_with_mask(rng: np.random.Generator, malignant: bool, size: int = 96):
+    """The same lesion together with its outline as a 0/255 mask."""
     # Smooth random shading gives every image its own low-frequency signature,
     # as real skin does; without it the perceptual hash sees one image 160 times.
     coarse = Image.fromarray(rng.normal(0, 1, (6, 6)).astype(np.float32), mode="F")
@@ -18,7 +23,9 @@ def draw_lesion(rng: np.random.Generator, malignant: bool, size: int = 96) -> Im
     points = [(cx + radius * w * np.cos(a), cy + radius * w * np.sin(a)) for a, w in zip(angles, wobble)]
     shade = int(rng.uniform(40, 90))
     ImageDraw.Draw(im).polygon(points, fill=(shade, shade // 2, shade // 3))
-    return im
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).polygon(points, fill=255)
+    return im, mask
 
 
 @pytest.fixture
@@ -36,3 +43,29 @@ def image_root(tmp_path):
     with Image.open(root / "test" / "malignant" / "malignant_000.jpg") as im:
         im.resize((80, 80)).save(root / "train" / "malignant" / "leaked_copy.jpg", quality=70)
     return root
+
+
+@pytest.fixture
+def external_set(tmp_path):
+    """A second dataset from another "source": images, lesion masks and an external manifest.
+
+    Three lesions have a diagnosis that is neither melanoma nor benign.
+    """
+    import pandas as pd
+
+    rng = np.random.default_rng(7)
+    root = tmp_path / "external"
+    (root / "images").mkdir(parents=True)
+    (root / "masks").mkdir()
+    rows = []
+    for i in range(43):
+        malignant = i % 2 == 0
+        im, mask = draw_lesion_with_mask(rng, malignant)
+        im.save(root / "images" / f"EXT_{i:03d}.jpg", quality=92)
+        mask.save(root / "masks" / f"EXT_{i:03d}_segmentation.png")
+        label = -1 if i >= 40 else int(malignant)
+        diagnosis = "Carcinoma" if i >= 40 else ("Melanoma" if malignant else "Nevus")
+        rows.append((f"images/EXT_{i:03d}.jpg", label, "test", f"P{i // 2:02d}", "external", diagnosis))
+    manifest = root / "manifest.csv"
+    pd.DataFrame(rows, columns=["path", "label", "split", "group", "source", "diagnosis"]).to_csv(manifest, index=False)
+    return root, manifest

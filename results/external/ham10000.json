@@ -1,0 +1,1856 @@
+{
+  "name": "ham10000",
+  "overlap": {
+    "max_hash_distance": 10,
+    "n_images": 10015,
+    "n_also_in_training_dataset": 1114,
+    "n_left_out_as_trained_on": 936,
+    "by_diagnosis_split_label": [
+      {
+        "diagnosis": "MEL",
+        "training_split": "train",
+        "training_label": 1,
+        "n": 935
+      },
+      {
+        "diagnosis": "MEL",
+        "training_split": "val",
+        "training_label": 1,
+        "n": 178
+      },
+      {
+        "diagnosis": "NV",
+        "training_split": "train",
+        "training_label": 0,
+        "n": 1
+      }
+    ],
+    "melanoma_never_seen": 0,
+    "melanoma_from_validation_split": 178,
+    "benign_never_seen": 8060
+  },
+  "models": {
+    "circularity": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -0.1849453899010226,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.9619106699751862,
+        "low": 0.9572553186922753,
+        "high": 0.966318798818717
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.9908256880733946,
+          "low": 0.9792899408284024,
+          "high": 1.0
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.9883268482490273,
+          "low": 0.9777341923465617,
+          "high": 0.9961538461538462
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.9727024567788899,
+          "low": 0.9616787507969345,
+          "high": 0.982206801107157
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 0.9606741573033708,
+          "low": 0.9252873563218391,
+          "high": 0.9888268156424581
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.960173031026253,
+          "low": 0.9551232693635681,
+          "high": 0.9650708584449028
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.9295774647887324,
+          "low": 0.8832003523785553,
+          "high": 0.970375816993464
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9882352941176471,
+          "low": 0.9704142011834319,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.9613434727503168,
+          "low": 0.9568638719966308,
+          "high": 0.9658864536304946
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 0.9473684210526315,
+          "low": 0.8421052631578947,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 0.9622641509433962,
+          "low": 0.9245283018867925,
+          "high": 0.9935897435897436
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.5503788301223966,
+          "low": 0.5048371819471499,
+          "high": 0.5960642337400202
+        },
+        "auprc": {
+          "value": 0.02579714066170723,
+          "low": 0.020738122114279754,
+          "high": 0.032957940597312226
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.15730337078651685,
+          "low": 0.10365328006728343,
+          "high": 0.2155773679912901
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.04491315136476426,
+          "low": 0.01849778171347492,
+          "high": 0.09445229940057659
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.1849453899010226,
+          "tp": 171,
+          "fn": 7,
+          "tn": 307,
+          "fp": 7753,
+          "sensitivity": 0.9606741573033708,
+          "specificity": 0.0380893300248139,
+          "accuracy": 0.05802379218256858,
+          "sensitivity_ci": {
+            "value": 0.9606741573033708,
+            "low": 0.9265477252453167,
+            "high": 0.988890423572744
+          },
+          "specificity_ci": {
+            "value": 0.0380893300248139,
+            "low": 0.03373813283364018,
+            "high": 0.04270141201757316
+          }
+        },
+        "calibration": {
+          "scale": 1.2622283686400846,
+          "bias": 0.024746625152839923,
+          "ece_raw": 0.45363573722195283,
+          "ece_calibrated": 0.4533389783932648,
+          "brier_raw": 0.22738303809903374,
+          "brier_calibrated": 0.22745878104106018,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.00015501298127322885,
+          "brier_prior_corrected": 0.02112394846661269
+        }
+      }
+    },
+    "linear_probe": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -0.7383118271827698,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.6596774193548387,
+        "low": 0.6484566035963941,
+        "high": 0.6715428321994985
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.9602446483180428,
+          "low": 0.9376808234421364,
+          "high": 0.9805887279382115
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.933852140077821,
+          "low": 0.9081986339591487,
+          "high": 0.9570098933995328
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.9126478616924477,
+          "low": 0.8931203021200598,
+          "high": 0.9305380660164717
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 0.7565217391304347,
+          "low": 0.6574074074074074,
+          "high": 0.8455440900562852
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 0.9943820224719101,
+          "low": 0.9824561403508771,
+          "high": 1.0
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.6130668257756563,
+          "low": 0.600118717588941,
+          "high": 0.6257327842527028
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.823943661971831,
+          "low": 0.7573335913312693,
+          "high": 0.8820068537159991
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9588235294117647,
+          "low": 0.9252873563218391,
+          "high": 0.9881656804733728
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.6532319391634981,
+          "low": 0.6418335970751937,
+          "high": 0.6649025636796527
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 0.9937106918238994,
+          "low": 0.9805194805194806,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.8133019209858644,
+          "low": 0.785687572618644,
+          "high": 0.8384304756901135
+        },
+        "auprc": {
+          "value": 0.08991340797144047,
+          "low": 0.060999483659013115,
+          "high": 0.1371013641676442
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.3595505617977528,
+          "low": 0.2802484076433121,
+          "high": 0.436056951047154
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.5253101736972705,
+          "low": 0.42611086761819467,
+          "high": 0.5900827071644408
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.7383118271827698,
+          "tp": 177,
+          "fn": 1,
+          "tn": 2743,
+          "fp": 5317,
+          "sensitivity": 0.9943820224719101,
+          "specificity": 0.3403225806451613,
+          "accuracy": 0.3544549647972809,
+          "sensitivity_ci": {
+            "value": 0.9943820224719101,
+            "low": 0.9817016711833785,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.3403225806451613,
+            "low": 0.32944486630306713,
+            "high": 0.35137342337078536
+          }
+        },
+        "calibration": {
+          "scale": 1.3496821380794215,
+          "bias": 0.04844783646502441,
+          "ece_raw": 0.5262195703768575,
+          "ece_calibrated": 0.5318740199776818,
+          "brier_raw": 0.39401674683395893,
+          "brier_calibrated": 0.425503733311067,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.1743436935352934,
+          "brier_prior_corrected": 0.1211759850808861
+        }
+      }
+    },
+    "simple_cnn": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -0.2666420340538025,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.7532258064516129,
+        "low": 0.7433999225238341,
+        "high": 0.7630217833656138
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.8776758409785933,
+          "low": 0.8338120509253928,
+          "high": 0.9158878504672897
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.9027237354085603,
+          "low": 0.8757112513112766,
+          "high": 0.9289865038463282
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.9262966333030027,
+          "low": 0.9095061937711728,
+          "high": 0.9432141239856017
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 0.9391304347826087,
+          "low": 0.8928396358543418,
+          "high": 0.9767441860465116
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 0.9887640449438202,
+          "low": 0.9710982658959537,
+          "high": 1.0
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.7191229116945107,
+          "low": 0.7071353391192964,
+          "high": 0.7308844918141025
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.8732394366197183,
+          "low": 0.8120300751879699,
+          "high": 0.9253754519328822
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9764705882352941,
+          "low": 0.9523809523809523,
+          "high": 0.9941860465116279
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.7484157160963245,
+          "low": 0.7377763924354468,
+          "high": 0.7584251276710307
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 0.9874213836477987,
+          "low": 0.9675324675324676,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.7717281902584547,
+          "low": 0.7417359290251552,
+          "high": 0.7997625218450208
+        },
+        "auprc": {
+          "value": 0.05991709825732291,
+          "low": 0.04478485141195542,
+          "high": 0.08756854124974031
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.2752808988764045,
+          "low": 0.19671657348621244,
+          "high": 0.3442668488160291
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.4259305210918114,
+          "low": 0.30843842187099446,
+          "high": 0.4897851699480601
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.2666420340538025,
+          "tp": 176,
+          "fn": 2,
+          "tn": 1989,
+          "fp": 6071,
+          "sensitivity": 0.9887640449438202,
+          "specificity": 0.2467741935483871,
+          "accuracy": 0.2628065064336004,
+          "sensitivity_ci": {
+            "value": 0.9887640449438202,
+            "low": 0.9707281205164993,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.2467741935483871,
+            "low": 0.23676741871955012,
+            "high": 0.2563676913530789
+          }
+        },
+        "calibration": {
+          "scale": 0.8064582571133805,
+          "bias": -0.5855048758873264,
+          "ece_raw": 0.6905268097719298,
+          "ece_calibrated": 0.6145162617075637,
+          "brier_raw": 0.5948790389129871,
+          "brier_calibrated": 0.4987517827153606,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.2107318136974154,
+          "brier_prior_corrected": 0.15058486710164606
+        }
+      }
+    },
+    "resnet18": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -0.5498819947242737,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.5130272952853598,
+        "low": 0.5005598185131811,
+        "high": 0.5260337028380804
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.9418960244648318,
+          "low": 0.9138434504792332,
+          "high": 0.9667673716012085
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.9610894941634242,
+          "low": 0.9428557340095801,
+          "high": 0.9782188979767542
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.8644222020018199,
+          "low": 0.84259131368938,
+          "high": 0.8860575129837003
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 0.7043478260869566,
+          "low": 0.6068108974358974,
+          "high": 0.7913043478260869
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 0.9887640449438202,
+          "low": 0.9714285714285714,
+          "high": 1.0
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.45002983293556087,
+          "low": 0.43448529338096264,
+          "high": 0.4643976461543502
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.6126760563380281,
+          "low": 0.5153787878787879,
+          "high": 0.7006380259110013
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9823529411764705,
+          "low": 0.9588235294117647,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.502915082382763,
+          "low": 0.4900679713212048,
+          "high": 0.5151874327752363
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 0.9874213836477987,
+          "low": 0.967948717948718,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.8576693060473416,
+          "low": 0.8342346473043049,
+          "high": 0.8807249953575877
+        },
+        "auprc": {
+          "value": 0.1416313910883088,
+          "low": 0.10196405606691766,
+          "high": 0.20471040896970147
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.5337078651685393,
+          "low": 0.4526215219577607,
+          "high": 0.6129121368739975
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.5791563275434244,
+          "low": 0.5406506466545927,
+          "high": 0.632265039772669
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.5498819947242737,
+          "tp": 176,
+          "fn": 2,
+          "tn": 3925,
+          "fp": 4135,
+          "sensitivity": 0.9887640449438202,
+          "specificity": 0.4869727047146402,
+          "accuracy": 0.4978150036416606,
+          "sensitivity_ci": {
+            "value": 0.9887640449438202,
+            "low": 0.9695121951219512,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.4869727047146402,
+            "low": 0.4742441138881485,
+            "high": 0.4997539200804274
+          }
+        },
+        "calibration": {
+          "scale": 0.7064105859380224,
+          "bias": -0.24431129640220356,
+          "ece_raw": 0.4923324523489362,
+          "ece_calibrated": 0.4852934147846947,
+          "brier_raw": 0.4564240672634095,
+          "brier_calibrated": 0.4307419577653558,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.2748301283304007,
+          "brier_prior_corrected": 0.22150919327286686
+        }
+      }
+    },
+    "resnet18_ring": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -1.15225088596344,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.5704714640198512,
+        "low": 0.5581766983679105,
+        "high": 0.5837324045133689
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.9724770642201835,
+          "low": 0.9541284403669725,
+          "high": 0.9880952380952381
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.9610894941634242,
+          "low": 0.9426865189428578,
+          "high": 0.9776921161859595
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.908098271155596,
+          "low": 0.8884697368259099,
+          "high": 0.9262302453119472
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 0.7739130434782608,
+          "low": 0.6857010582010582,
+          "high": 0.8521810406272273
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.5099940334128878,
+          "low": 0.4943070423588645,
+          "high": 0.5239574205681189
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.647887323943662,
+          "low": 0.5539540675152186,
+          "high": 0.7325053078556262
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9705882352941176,
+          "low": 0.942520430536177,
+          "high": 0.9941176470588236
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.561850443599493,
+          "low": 0.5490143710528647,
+          "high": 0.5736125787114367
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.84726419828812,
+          "low": 0.8251043781252044,
+          "high": 0.8700722589980077
+        },
+        "auprc": {
+          "value": 0.10810390671096752,
+          "low": 0.08106148703634058,
+          "high": 0.15284380049132618
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.4887640449438202,
+          "low": 0.4072164948453608,
+          "high": 0.5759222981172636
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.5698511166253102,
+          "low": 0.5308657151585663,
+          "high": 0.6216541444088907
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -1.15225088596344,
+          "tp": 178,
+          "fn": 0,
+          "tn": 3462,
+          "fp": 4598,
+          "sensitivity": 1.0,
+          "specificity": 0.4295285359801489,
+          "accuracy": 0.441854819130857,
+          "sensitivity_ci": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.4295285359801489,
+            "low": 0.41688175394448845,
+            "high": 0.44176651976044423
+          }
+        },
+        "calibration": {
+          "scale": 0.7617157143417825,
+          "bias": -0.0237571972270544,
+          "ece_raw": 0.5159544960099043,
+          "ece_calibrated": 0.520646853233836,
+          "brier_raw": 0.46914838916161566,
+          "brier_calibrated": 0.45728992258344964,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.3024884838323231,
+          "brier_prior_corrected": 0.24935043359762332
+        }
+      }
+    },
+    "resnet18_s1": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -0.7321832776069641,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.53424317617866,
+        "low": 0.5219108169111076,
+        "high": 0.5474580598264788
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.9480122324159022,
+          "low": 0.9230769230769231,
+          "high": 0.9705079439010506
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.9669260700389105,
+          "low": 0.9512195121951219,
+          "high": 0.9808070612806201
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.9290263876251137,
+          "low": 0.9120149420692394,
+          "high": 0.9442446043165468
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 0.7304347826086957,
+          "low": 0.6345982142857143,
+          "high": 0.8153999999999999
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 0.9943820224719101,
+          "low": 0.982656439037505,
+          "high": 1.0
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.4636038186157518,
+          "low": 0.44813929434147615,
+          "high": 0.4782230281586319
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.6549295774647887,
+          "low": 0.5638993316624896,
+          "high": 0.7351089510788292
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9823529411764705,
+          "low": 0.9588235294117647,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.5245880861850444,
+          "low": 0.5117779971933594,
+          "high": 0.5373326454785338
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 0.9937106918238994,
+          "low": 0.9805194805194806,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.8476566202916329,
+          "low": 0.824164634609308,
+          "high": 0.8707311857472075
+        },
+        "auprc": {
+          "value": 0.10014058225037509,
+          "low": 0.07671542262286396,
+          "high": 0.14243641921986866
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.48314606741573035,
+          "low": 0.39787875010388096,
+          "high": 0.562139423076923
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.5485111662531017,
+          "low": 0.5178196097467737,
+          "high": 0.58327872865288
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.7321832776069641,
+          "tp": 177,
+          "fn": 1,
+          "tn": 3754,
+          "fp": 4306,
+          "sensitivity": 0.9943820224719101,
+          "specificity": 0.4657568238213399,
+          "accuracy": 0.4771789269240107,
+          "sensitivity_ci": {
+            "value": 0.9943820224719101,
+            "low": 0.9808824137645794,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.4657568238213399,
+            "low": 0.4533657329260616,
+            "high": 0.4783651671123711
+          }
+        },
+        "calibration": {
+          "scale": 0.7917605850320925,
+          "bias": -0.15526280205534237,
+          "ece_raw": 0.5127212280104134,
+          "ece_calibrated": 0.5106610584225639,
+          "brier_raw": 0.4766463362361124,
+          "brier_calibrated": 0.46238847639691755,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.32903795686802284,
+          "brier_prior_corrected": 0.2787842955640836
+        }
+      }
+    },
+    "resnet18_s2": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -0.6949617266654968,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.5125310173697271,
+        "low": 0.49981198958624345,
+        "high": 0.5257825551031775
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.9694189602446484,
+          "low": 0.9493630701225637,
+          "high": 0.9875776397515528
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.9766536964980544,
+          "low": 0.9633401221995926,
+          "high": 0.9884620921305183
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.8862602365787079,
+          "low": 0.8652938319218644,
+          "high": 0.9048134962352835
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 0.7391304347826086,
+          "low": 0.6372549019607843,
+          "high": 0.8240106870229007
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.44495823389021477,
+          "low": 0.4297726745522885,
+          "high": 0.4594635650032493
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.6267605633802817,
+          "low": 0.5338220551378446,
+          "high": 0.711412622612287
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9823529411764705,
+          "low": 0.9588235294117647,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.5024081115335868,
+          "low": 0.4891337066742214,
+          "high": 0.5148930159383963
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.8530201856860066,
+          "low": 0.8309718414409152,
+          "high": 0.8756859594547843
+        },
+        "auprc": {
+          "value": 0.11105783986110418,
+          "low": 0.08404094917676985,
+          "high": 0.15575641052713907
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.5056179775280899,
+          "low": 0.42937705208980387,
+          "high": 0.5851094052224372
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.550620347394541,
+          "low": 0.5277938708056396,
+          "high": 0.6180982939882834
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.6949617266654968,
+          "tp": 178,
+          "fn": 0,
+          "tn": 3929,
+          "fp": 4131,
+          "sensitivity": 1.0,
+          "specificity": 0.48746898263027294,
+          "accuracy": 0.49854333576110704,
+          "sensitivity_ci": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.48746898263027294,
+            "low": 0.475041647005594,
+            "high": 0.5003784418089207
+          }
+        },
+        "calibration": {
+          "scale": 0.7267950093033929,
+          "bias": -0.25706104485964343,
+          "ece_raw": 0.4916678013646144,
+          "ece_calibrated": 0.48620601551656023,
+          "brier_raw": 0.4652406181684133,
+          "brier_calibrated": 0.44557929123251333,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.32233731273932287,
+          "brier_prior_corrected": 0.2775809680559345
+        }
+      }
+    },
+    "resnet18_s3": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -1.0411826372146606,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.5207196029776675,
+        "low": 0.5077412498271923,
+        "high": 0.5339395667458295
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.963302752293578,
+          "low": 0.9411719035440262,
+          "high": 0.982089552238806
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.9708171206225681,
+          "low": 0.9542724568618821,
+          "high": 0.984616122840691
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.9017288444040037,
+          "low": 0.8831766321792125,
+          "high": 0.9187220303823727
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 0.7130434782608696,
+          "low": 0.6086956521739131,
+          "high": 0.8032786885245902
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 0.9943820224719101,
+          "low": 0.982656439037505,
+          "high": 1.0
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.4528639618138425,
+          "low": 0.4373472360082113,
+          "high": 0.467288239416048
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.6197183098591549,
+          "low": 0.5255474452554745,
+          "high": 0.7066751592356687
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9823529411764705,
+          "low": 0.9588235294117647,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.5107731305449936,
+          "low": 0.4978304425930971,
+          "high": 0.5235346111070639
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 0.9937106918238994,
+          "low": 0.9805194805194806,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.853608470181504,
+          "low": 0.8306991018629508,
+          "high": 0.8753708909657637
+        },
+        "auprc": {
+          "value": 0.13573792113282335,
+          "low": 0.09159302759722006,
+          "high": 0.1971852733346789
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.47752808988764045,
+          "low": 0.39878080618212197,
+          "high": 0.5583772826158613
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.5512406947890819,
+          "low": 0.5216886277774108,
+          "high": 0.6382612616537423
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -1.0411826372146606,
+          "tp": 177,
+          "fn": 1,
+          "tn": 3863,
+          "fp": 4197,
+          "sensitivity": 0.9943820224719101,
+          "specificity": 0.4792803970223325,
+          "accuracy": 0.4904102937606215,
+          "sensitivity_ci": {
+            "value": 0.9943820224719101,
+            "low": 0.9808824137645794,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.4792803970223325,
+            "low": 0.4667824159336593,
+            "high": 0.4923137964741307
+          }
+        },
+        "calibration": {
+          "scale": 0.7008104613901918,
+          "bias": -0.17150891355877906,
+          "ece_raw": 0.49162418309707484,
+          "ece_calibrated": 0.4874187547021097,
+          "brier_raw": 0.4616545113075651,
+          "brier_calibrated": 0.43851750224286723,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.28223701712937577,
+          "brier_prior_corrected": 0.22740051424232255
+        }
+      }
+    },
+    "resnet18_ring_s1": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -0.525745689868927,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.544044665012407,
+        "low": 0.5314366610438974,
+        "high": 0.5572783040377187
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.9694189602446484,
+          "low": 0.949685534591195,
+          "high": 0.9873427704348521
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.9727626459143969,
+          "low": 0.9581747155863238,
+          "high": 0.9860841893085929
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.8989990900818926,
+          "low": 0.8789782004126672,
+          "high": 0.9180342624426377
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 0.7304347826086957,
+          "low": 0.6339285714285714,
+          "high": 0.8099396917578734
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.48001193317422436,
+          "low": 0.4652067235801124,
+          "high": 0.49454643131026177
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.6690140845070423,
+          "low": 0.5736434108527132,
+          "high": 0.7500398089171972
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9588235294117647,
+          "low": 0.9248554913294798,
+          "high": 0.9880952380952381
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.53510773130545,
+          "low": 0.5223558197322432,
+          "high": 0.5475270011686695
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.8478420274904508,
+          "low": 0.82571401884565,
+          "high": 0.8706138920432459
+        },
+        "auprc": {
+          "value": 0.1136856088827994,
+          "low": 0.08433641936691899,
+          "high": 0.16360331351148816
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.4550561797752809,
+          "low": 0.3773486120715203,
+          "high": 0.5423756508253018
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.5553349875930521,
+          "low": 0.5366150085973962,
+          "high": 0.6169070600918025
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.525745689868927,
+          "tp": 178,
+          "fn": 0,
+          "tn": 3675,
+          "fp": 4385,
+          "sensitivity": 1.0,
+          "specificity": 0.45595533498759305,
+          "accuracy": 0.4677106093712066,
+          "sensitivity_ci": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.45595533498759305,
+            "low": 0.4433715268743884,
+            "high": 0.4686915710015593
+          }
+        },
+        "calibration": {
+          "scale": 0.7134073219367393,
+          "bias": -0.3256471672488545,
+          "ece_raw": 0.5299371467791555,
+          "ece_calibrated": 0.5183343743852312,
+          "brier_raw": 0.48241524209917397,
+          "brier_calibrated": 0.4532275198224567,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.299930617172797,
+          "brier_prior_corrected": 0.24764815414340907
+        }
+      }
+    },
+    "resnet18_ring_s2": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -1.0704424381256104,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.5373449131513648,
+        "low": 0.5247818900812795,
+        "high": 0.5504909105440595
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.963302752293578,
+          "low": 0.9401183437541321,
+          "high": 0.9837701486616277
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.9766536964980544,
+          "low": 0.9614643545279383,
+          "high": 0.98863743567753
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.9099181073703366,
+          "low": 0.8908897902699193,
+          "high": 0.9278645642937798
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 0.7652173913043478,
+          "low": 0.6792366280076164,
+          "high": 0.8387165117550573
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.4706145584725537,
+          "low": 0.4550365431376816,
+          "high": 0.4850008688639187
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.6197183098591549,
+          "low": 0.5289608695652174,
+          "high": 0.7077922077922078
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9647058823529412,
+          "low": 0.935672514619883,
+          "high": 0.9883040935672515
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.5281368821292776,
+          "low": 0.5150702867384979,
+          "high": 0.540284831651289
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.8570203808514791,
+          "low": 0.8345844133977276,
+          "high": 0.8790158850423464
+        },
+        "auprc": {
+          "value": 0.13271394359739322,
+          "low": 0.09737468589819415,
+          "high": 0.18899791677710817
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.47752808988764045,
+          "low": 0.4011277365819209,
+          "high": 0.5632202095154953
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.5689826302729528,
+          "low": 0.5384791693506317,
+          "high": 0.6409437088528926
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -1.0704424381256104,
+          "tp": 178,
+          "fn": 0,
+          "tn": 3729,
+          "fp": 4331,
+          "sensitivity": 1.0,
+          "specificity": 0.4626550868486352,
+          "accuracy": 0.4742655984462248,
+          "sensitivity_ci": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.4626550868486352,
+            "low": 0.44954188236633835,
+            "high": 0.47523056708152034
+          }
+        },
+        "calibration": {
+          "scale": 0.7879472793812506,
+          "bias": 0.01591881685819597,
+          "ece_raw": 0.5028710203993992,
+          "ece_calibrated": 0.5096116155382314,
+          "brier_raw": 0.46439688454615097,
+          "brier_calibrated": 0.4563659183988761,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.3229874877838551,
+          "brier_prior_corrected": 0.27545095886001686
+        }
+      }
+    },
+    "resnet18_ring_s3": {
+      "n_melanoma": 178,
+      "n_benign": 8060,
+      "n_other": 841,
+      "logit_threshold": -0.7083884477615356,
+      "benign_called_malignant": {
+        "n": 8060,
+        "value": 0.5178660049627791,
+        "low": 0.5052048390091317,
+        "high": 0.5311542855457175
+      },
+      "by_diagnosis": {
+        "AKIEC": {
+          "label": -1,
+          "n": 327,
+          "value": 0.9602446483180428,
+          "low": 0.9388347144125481,
+          "high": 0.9800016611295681
+        },
+        "BCC": {
+          "label": -1,
+          "n": 514,
+          "value": 0.9649805447470817,
+          "low": 0.94827414480011,
+          "high": 0.9806576402321083
+        },
+        "BKL": {
+          "label": 0,
+          "n": 1099,
+          "value": 0.8835304822565969,
+          "low": 0.8627250249750249,
+          "high": 0.9028171740536726
+        },
+        "DF": {
+          "label": 0,
+          "n": 115,
+          "value": 0.7130434782608696,
+          "low": 0.6132075471698113,
+          "high": 0.7966101694915254
+        },
+        "MEL": {
+          "label": 1,
+          "n": 178,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "NV": {
+          "label": 0,
+          "n": 6704,
+          "value": 0.4519689737470167,
+          "low": 0.4364250595743515,
+          "high": 0.46644144866454834
+        },
+        "VASC": {
+          "label": 0,
+          "n": 142,
+          "value": 0.6408450704225352,
+          "low": 0.5475976361767729,
+          "high": 0.7272861753630984
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.10674157303370786,
+        "ringed_rate_benign": 0.02109181141439206,
+        "benign_ringed_called_malignant": {
+          "n": 170,
+          "value": 0.9588235294117647,
+          "low": 0.9289940828402367,
+          "high": 0.9825581395348837
+        },
+        "benign_plain_called_malignant": {
+          "n": 7890,
+          "value": 0.5083650190114068,
+          "low": 0.4955122411619825,
+          "high": 0.5207134207000355
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 19,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 159,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 8238,
+        "n_positive": 178,
+        "auroc": {
+          "value": 0.8467177349652885,
+          "low": 0.8241774116158975,
+          "high": 0.8688607402314014
+        },
+        "auprc": {
+          "value": 0.10755363237591084,
+          "low": 0.07830403357647689,
+          "high": 0.15756908460749114
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.4438202247191011,
+          "low": 0.3636218876664737,
+          "high": 0.5247069854664791
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.565136476426799,
+          "low": 0.5403395679691929,
+          "high": 0.6386820724928534
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.7083884477615356,
+          "tp": 178,
+          "fn": 0,
+          "tn": 3886,
+          "fp": 4174,
+          "sensitivity": 1.0,
+          "specificity": 0.4821339950372208,
+          "accuracy": 0.49332362223840737,
+          "sensitivity_ci": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.4821339950372208,
+            "low": 0.4689999032907585,
+            "high": 0.4950590115871265
+          }
+        },
+        "calibration": {
+          "scale": 0.7751933331355637,
+          "bias": -0.27971476440010956,
+          "ece_raw": 0.5001248873271018,
+          "ece_calibrated": 0.4907563389854671,
+          "brier_raw": 0.45633074584950567,
+          "brier_calibrated": 0.4349504845178688,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.021607186210245204,
+          "ece_prior_corrected": 0.29967092905634213,
+          "brier_prior_corrected": 0.25475865424359234
+        }
+      }
+    }
+  },
+  "seeds": {
+    "arms": {
+      "resnet18": [
+        "resnet18",
+        "resnet18_s1",
+        "resnet18_s2",
+        "resnet18_s3"
+      ],
+      "resnet18_ring": [
+        "resnet18_ring",
+        "resnet18_ring_s1",
+        "resnet18_ring_s2",
+        "resnet18_ring_s3"
+      ]
+    },
+    "metrics": {
+      "AUROC, melanoma against benign": {
+        "resnet18": {
+          "n": 4,
+          "mean": 0.8529886455516212,
+          "sd": 0.004111944122562832,
+          "min": 0.8476566202916329,
+          "max": 0.8576693060473416,
+          "values": [
+            0.8576693060473416,
+            0.8476566202916329,
+            0.8530201856860066,
+            0.853608470181504
+          ]
+        },
+        "resnet18_ring": {
+          "n": 4,
+          "mean": 0.8497110853988347,
+          "sd": 0.004894438368513593,
+          "min": 0.8467177349652885,
+          "max": 0.8570203808514791,
+          "values": [
+            0.84726419828812,
+            0.8478420274904508,
+            0.8570203808514791,
+            0.8467177349652885
+          ]
+        },
+        "resnet18_ring_minus_resnet18": {
+          "value": -0.003277560152786574,
+          "low": -0.011155194784594131,
+          "high": 0.0046000744790209835
+        }
+      },
+      "Sensitivity at the validation threshold": {
+        "resnet18": {
+          "n": 4,
+          "mean": 0.9943820224719101,
+          "sd": 0.004587059443414202,
+          "min": 0.9887640449438202,
+          "max": 1.0,
+          "values": [
+            0.9887640449438202,
+            0.9943820224719101,
+            1.0,
+            0.9943820224719101
+          ]
+        },
+        "resnet18_ring": {
+          "n": 4,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "resnet18_ring_minus_resnet18": {
+          "value": 0.005617977528089901,
+          "low": -0.001681057660815233,
+          "high": 0.012917012716995035
+        }
+      },
+      "Specificity at the validation threshold": {
+        "resnet18": {
+          "n": 4,
+          "mean": 0.47986972704714637,
+          "sd": 0.010127887645863799,
+          "min": 0.4657568238213399,
+          "max": 0.48746898263027294,
+          "values": [
+            0.4869727047146402,
+            0.4657568238213399,
+            0.48746898263027294,
+            0.4792803970223325
+          ]
+        },
+        "resnet18_ring": {
+          "n": 4,
+          "mean": 0.4575682382133995,
+          "sd": 0.0217422690897255,
+          "min": 0.4295285359801489,
+          "max": 0.4821339950372208,
+          "values": [
+            0.4295285359801489,
+            0.45595533498759305,
+            0.4626550868486352,
+            0.4821339950372208
+          ]
+        },
+        "resnet18_ring_minus_resnet18": {
+          "value": -0.022301488833746885,
+          "low": -0.05485881620198114,
+          "high": 0.010255838534487367
+        }
+      },
+      "Benign called malignant, no ring": {
+        "resnet18": {
+          "n": 4,
+          "mean": 0.5101711026615969,
+          "sd": 0.010346105757371655,
+          "min": 0.5024081115335868,
+          "max": 0.5245880861850444,
+          "values": [
+            0.502915082382763,
+            0.5245880861850444,
+            0.5024081115335868,
+            0.5107731305449936
+          ]
+        },
+        "resnet18_ring": {
+          "n": 4,
+          "mean": 0.5333650190114068,
+          "sd": 0.022111760636681042,
+          "min": 0.5083650190114068,
+          "max": 0.561850443599493,
+          "values": [
+            0.561850443599493,
+            0.53510773130545,
+            0.5281368821292776,
+            0.5083650190114068
+          ]
+        },
+        "resnet18_ring_minus_resnet18": {
+          "value": 0.02319391634980983,
+          "low": -0.009914213064913482,
+          "high": 0.05630204576453314
+        }
+      },
+      "Benign called malignant, ringed": {
+        "resnet18": {
+          "n": 4,
+          "mean": 0.9823529411764705,
+          "sd": 0.0,
+          "min": 0.9823529411764705,
+          "max": 0.9823529411764705,
+          "values": [
+            0.9823529411764705,
+            0.9823529411764705,
+            0.9823529411764705,
+            0.9823529411764705
+          ]
+        },
+        "resnet18_ring": {
+          "n": 4,
+          "mean": 0.9632352941176471,
+          "sd": 0.005631924163272557,
+          "min": 0.9588235294117647,
+          "max": 0.9705882352941176,
+          "values": [
+            0.9705882352941176,
+            0.9588235294117647,
+            0.9647058823529412,
+            0.9588235294117647
+          ]
+        },
+        "resnet18_ring_minus_resnet18": {
+          "value": -0.01911764705882346,
+          "low": -0.028079295181345852,
+          "high": -0.010155998936301069
+        }
+      }
+    }
+  }
+}

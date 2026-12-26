@@ -88,3 +88,18 @@ def test_summarize_uses_validation_for_threshold_and_temperature():
     assert op["sensitivity"] == pytest.approx(0.95, abs=0.03)
     assert report["calibration"]["ece_calibrated"] < report["calibration"]["ece_raw"]
     assert op["tp"] + op["fn"] == report["n_positive"]
+
+
+def test_resample_draws_whole_groups_in_the_order_they_were_picked():
+    groups = np.array(["b", "a", "b", "c", "a", "b"])
+    units = m.resampling_units(len(groups), groups)
+    assert len(units) == 3 and units.sizes.tolist() == [2, 3, 1]
+
+    members = {g: np.flatnonzero(groups == g) for g in "abc"}
+    pick = np.random.default_rng(5).integers(0, 3, 3)
+    expected = np.concatenate([members["abc"[i]] for i in pick])
+    assert m.resample(units, np.random.default_rng(5)).tolist() == expected.tolist()
+
+    alone = m.resampling_units(4)
+    draw = m.resample(alone, np.random.default_rng(1))
+    assert len(alone) == 4 and len(draw) == 4 and set(draw) <= {0, 1, 2, 3}

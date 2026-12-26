@@ -1,0 +1,1779 @@
+{
+  "name": "isic2018_task1",
+  "overlap": {
+    "max_hash_distance": 10,
+    "n_images": 2594,
+    "n_also_in_training_dataset": 520,
+    "n_left_out_as_trained_on": 450,
+    "by_diagnosis_split_label": [
+      {
+        "diagnosis": "Melanoma",
+        "training_split": "train",
+        "training_label": 1,
+        "n": 450
+      },
+      {
+        "diagnosis": "Melanoma",
+        "training_split": "val",
+        "training_label": 1,
+        "n": 69
+      },
+      {
+        "diagnosis": "Nevus",
+        "training_split": "test",
+        "training_label": 0,
+        "n": 1
+      }
+    ],
+    "melanoma_never_seen": 0,
+    "melanoma_from_validation_split": 69,
+    "benign_never_seen": 2073
+  },
+  "models": {
+    "circularity": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -0.1849453899010226,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.9681774349083896,
+        "low": 0.9604418894031457,
+        "high": 0.9754583491663732
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 0.9710144927536232,
+          "low": 0.927536231884058,
+          "high": 1.0
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.9667203435319377,
+          "low": 0.9590495131079169,
+          "high": 0.9747328764161549
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.9807692307692307,
+          "low": 0.9615384615384616,
+          "high": 0.9951923076923077
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 0.9285714285714286,
+          "low": 0.8214285714285714,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.9687194525904204,
+          "low": 0.9612545663922678,
+          "high": 0.9759579978450575
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 0.9692307692307692,
+          "low": 0.9230769230769231,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.6148204827191034,
+          "low": 0.5394253806272086,
+          "high": 0.6831114585852845
+        },
+        "auprc": {
+          "value": 0.04933472989246651,
+          "low": 0.0353881276236045,
+          "high": 0.07215197263501032
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.2028985507246377,
+          "low": 0.09230769230769231,
+          "high": 0.30303030303030304
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.08003857280617166,
+          "low": 0.010207439425644543,
+          "high": 0.2184323802373767
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.1849453899010226,
+          "tp": 67,
+          "fn": 2,
+          "tn": 66,
+          "fp": 2008,
+          "sensitivity": 0.9710144927536232,
+          "specificity": 0.03182256509161042,
+          "accuracy": 0.06206252916472235,
+          "sensitivity_ci": {
+            "value": 0.9710144927536232,
+            "low": 0.9272526737967914,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.03182256509161042,
+            "low": 0.024470412530191294,
+            "high": 0.039309683604985615
+          }
+        },
+        "calibration": {
+          "scale": 1.2622283686400846,
+          "bias": 0.024746625152839923,
+          "ece_raw": 0.45436921055469814,
+          "ece_calibrated": 0.45703491374142924,
+          "brier_raw": 0.2378252736013389,
+          "brier_calibrated": 0.2405501121914332,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.0015947905047132421,
+          "brier_prior_corrected": 0.03109789356823374
+        }
+      }
+    },
+    "linear_probe": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -0.7383118271827698,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.8307618129218901,
+        "low": 0.8142235123367199,
+        "high": 0.8472225590042031
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 0.9565217391304348,
+          "low": 0.8985507246376812,
+          "high": 1.0
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.8319914117015567,
+          "low": 0.8145161290322581,
+          "high": 0.8475175420958297
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.8173076923076923,
+          "low": 0.7644230769230769,
+          "high": 0.8701923076923077
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 0.8214285714285714,
+          "low": 0.6333333333333333,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.83088954056696,
+          "low": 0.8139973163444778,
+          "high": 0.8475836876373962
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 0.9538461538461539,
+          "low": 0.8923076923076924,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.6320489706930528,
+          "low": 0.5670172622161532,
+          "high": 0.7010548090415284
+        },
+        "auprc": {
+          "value": 0.05561539831302048,
+          "low": 0.03977728187945251,
+          "high": 0.08823403682743827
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.2028985507246377,
+          "low": 0.1111111111111111,
+          "high": 0.30357142857142855
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.19045323047251683,
+          "low": 0.038402407823508386,
+          "high": 0.2922866868638258
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.7383118271827698,
+          "tp": 66,
+          "fn": 3,
+          "tn": 351,
+          "fp": 1723,
+          "sensitivity": 0.9565217391304348,
+          "specificity": 0.16923818707810992,
+          "accuracy": 0.1945870275314979,
+          "sensitivity_ci": {
+            "value": 0.9565217391304348,
+            "low": 0.9019527483124398,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.16923818707810992,
+            "low": 0.1528506684131126,
+            "high": 0.18561919078023312
+          }
+        },
+        "calibration": {
+          "scale": 1.3496821380794215,
+          "bias": 0.04844783646502441,
+          "ece_raw": 0.6291843822979988,
+          "ece_calibrated": 0.6521121222867148,
+          "brier_raw": 0.5007610946595891,
+          "brier_calibrated": 0.5500775553441866,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.24268886243556048,
+          "brier_prior_corrected": 0.1718427075206734
+        }
+      }
+    },
+    "simple_cnn": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -0.2666420340538025,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.9103182256509161,
+        "low": 0.8980651683345947,
+        "high": 0.9226333493512734
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 0.9565217391304348,
+          "low": 0.8985507246376812,
+          "high": 1.0
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.9141170155662909,
+          "low": 0.9003769015975973,
+          "high": 0.9267280774935113
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.8798076923076923,
+          "low": 0.8317307692307693,
+          "high": 0.9183894230769224
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 0.9642857142857143,
+          "low": 0.8887820512820512,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.9095796676441837,
+          "low": 0.8968198570511572,
+          "high": 0.9217613472049941
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 0.9538461538461539,
+          "low": 0.8923076923076924,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.5565315220885219,
+          "low": 0.49076569479475174,
+          "high": 0.6208403629395326
+        },
+        "auprc": {
+          "value": 0.04352227269542509,
+          "low": 0.029612903590291718,
+          "high": 0.08169558985651133
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.11594202898550725,
+          "low": 0.045454545454545456,
+          "high": 0.2
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.1075216972034716,
+          "low": 0.05201688659325315,
+          "high": 0.18343421254862083
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.2666420340538025,
+          "tp": 66,
+          "fn": 3,
+          "tn": 186,
+          "fp": 1888,
+          "sensitivity": 0.9565217391304348,
+          "specificity": 0.08968177434908389,
+          "accuracy": 0.11759216052263183,
+          "sensitivity_ci": {
+            "value": 0.9565217391304348,
+            "low": 0.8985445836403831,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.08968177434908389,
+            "low": 0.07798872180451127,
+            "high": 0.10247726782148832
+          }
+        },
+        "calibration": {
+          "scale": 0.8064582571133805,
+          "bias": -0.5855048758873264,
+          "ece_raw": 0.8116390777062354,
+          "ece_calibrated": 0.7338926706494733,
+          "brier_raw": 0.745130563258217,
+          "brier_calibrated": 0.6344194784196623,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.2921031128461275,
+          "brier_prior_corrected": 0.21471964462747117
+        }
+      }
+    },
+    "resnet18": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -0.5498819947242737,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.7786885245901639,
+        "low": 0.7614850107842603,
+        "high": 0.7965374167379898
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 0.9420289855072463,
+          "low": 0.8840579710144928,
+          "high": 0.9855072463768116
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.7922705314009661,
+          "low": 0.7745041563775806,
+          "high": 0.8100320170757738
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.6586538461538461,
+          "low": 0.5913461538461539,
+          "high": 0.7211538461538461
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 0.9642857142857143,
+          "low": 0.896551724137931,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.7761485826001955,
+          "low": 0.7579130595481959,
+          "high": 0.7940480298696604
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 0.9384615384615385,
+          "low": 0.8769230769230769,
+          "high": 0.9846153846153847
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.6861906558774614,
+          "low": 0.6236263129586638,
+          "high": 0.7454112910842259
+        },
+        "auprc": {
+          "value": 0.08426626632951469,
+          "low": 0.05416277162908888,
+          "high": 0.14233650703469414
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.2898550724637681,
+          "low": 0.18421052631578946,
+          "high": 0.39437546330615264
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.17502410800385726,
+          "low": 0.15117299889639435,
+          "high": 0.324843309716247
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.5498819947242737,
+          "tp": 65,
+          "fn": 4,
+          "tn": 459,
+          "fp": 1615,
+          "sensitivity": 0.9420289855072463,
+          "specificity": 0.22131147540983606,
+          "accuracy": 0.24451703219785348,
+          "sensitivity_ci": {
+            "value": 0.9420289855072463,
+            "low": 0.8805820895522388,
+            "high": 0.987012987012987
+          },
+          "specificity_ci": {
+            "value": 0.22131147540983606,
+            "low": 0.2033478348471725,
+            "high": 0.23929407205484846
+          }
+        },
+        "calibration": {
+          "scale": 0.7064105859380224,
+          "bias": -0.24431129640220356,
+          "ece_raw": 0.6953542023716432,
+          "ece_calibrated": 0.6586480364178074,
+          "brier_raw": 0.6243475182586056,
+          "brier_calibrated": 0.5612930973194361,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.29299889172779214,
+          "brier_prior_corrected": 0.22332983086987468
+        }
+      }
+    },
+    "resnet18_ring": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -1.15225088596344,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.8486017357762777,
+        "low": 0.8330914192597475,
+        "high": 0.8641634847392721
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 0.9710144927536232,
+          "low": 0.927536231884058,
+          "high": 1.0
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.8609769189479335,
+          "low": 0.844994617868676,
+          "high": 0.8760730769942282
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.7355769230769231,
+          "low": 0.6778846153846154,
+          "high": 0.7980769230769231
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 0.9285714285714286,
+          "low": 0.8275862068965517,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.8475073313782991,
+          "low": 0.8318564540139839,
+          "high": 0.8625082343993449
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 0.9692307692307692,
+          "low": 0.9230769230769231,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.7060919877573267,
+          "low": 0.6444205380510174,
+          "high": 0.7640816391862322
+        },
+        "auprc": {
+          "value": 0.09782391535233943,
+          "low": 0.060376113877729655,
+          "high": 0.17089918655860664
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.3188405797101449,
+          "low": 0.19115896358543416,
+          "high": 0.4219213453389828
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.22709739633558346,
+          "low": 0.115017733545173,
+          "high": 0.34490520175687
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -1.15225088596344,
+          "tp": 67,
+          "fn": 2,
+          "tn": 314,
+          "fp": 1760,
+          "sensitivity": 0.9710144927536232,
+          "specificity": 0.15139826422372227,
+          "accuracy": 0.17778814745683622,
+          "sensitivity_ci": {
+            "value": 0.9710144927536232,
+            "low": 0.9264705882352942,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.15139826422372227,
+            "low": 0.13608995756810824,
+            "high": 0.1669924505250592
+          }
+        },
+        "calibration": {
+          "scale": 0.7617157143417825,
+          "bias": -0.0237571972270544,
+          "ece_raw": 0.7091512874136188,
+          "ece_calibrated": 0.6967358835226326,
+          "brier_raw": 0.6317618965736244,
+          "brier_calibrated": 0.5991515408367654,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.31679494424708293,
+          "brier_prior_corrected": 0.23423615511734486
+        }
+      }
+    },
+    "resnet18_s1": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -0.7321832776069641,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.781099324975892,
+        "low": 0.7624146713436023,
+        "high": 0.7995238589115985
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 0.9420289855072463,
+          "low": 0.8840579710144928,
+          "high": 0.9855072463768116
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.7938808373590982,
+          "low": 0.7753977632108562,
+          "high": 0.8120351172996869
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.6682692307692307,
+          "low": 0.6057692307692307,
+          "high": 0.7355769230769231
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 0.9642857142857143,
+          "low": 0.896551724137931,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.7785923753665689,
+          "low": 0.7603660537527008,
+          "high": 0.7957806102318106
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 0.9384615384615385,
+          "low": 0.8769230769230769,
+          "high": 0.9846153846153847
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.7085517029334899,
+          "low": 0.6507073761813976,
+          "high": 0.7636017297881871
+        },
+        "auprc": {
+          "value": 0.08720160646432767,
+          "low": 0.053989380466670546,
+          "high": 0.15576486131788814
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.21739130434782608,
+          "low": 0.12121212121212122,
+          "high": 0.31508651766402296
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.19961427193828352,
+          "low": 0.14900444319391426,
+          "high": 0.3999109697738187
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.7321832776069641,
+          "tp": 65,
+          "fn": 4,
+          "tn": 454,
+          "fp": 1620,
+          "sensitivity": 0.9420289855072463,
+          "specificity": 0.218900675024108,
+          "accuracy": 0.24218385440970602,
+          "sensitivity_ci": {
+            "value": 0.9420289855072463,
+            "low": 0.8793103448275862,
+            "high": 0.9863013698630136
+          },
+          "specificity_ci": {
+            "value": 0.218900675024108,
+            "low": 0.20038205918041335,
+            "high": 0.23660196501818906
+          }
+        },
+        "calibration": {
+          "scale": 0.7917605850320925,
+          "bias": -0.15526280205534237,
+          "ece_raw": 0.6732111945070588,
+          "ece_calibrated": 0.650045296926286,
+          "brier_raw": 0.5886162996769521,
+          "brier_calibrated": 0.5473627354862316,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.2898305939302497,
+          "brier_prior_corrected": 0.22341074435845176
+        }
+      }
+    },
+    "resnet18_s2": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -0.6949617266654968,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.8095467695274832,
+        "low": 0.7922507153863086,
+        "high": 0.8264043089451941
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 0.9130434782608695,
+          "low": 0.8405797101449275,
+          "high": 0.9710144927536232
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.8239398819108964,
+          "low": 0.8056000548335991,
+          "high": 0.8410685406569736
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.6826923076923077,
+          "low": 0.6201923076923077,
+          "high": 0.7451923076923077
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 0.9642857142857143,
+          "low": 0.896551724137931,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.8074291300097751,
+          "low": 0.7902433061005427,
+          "high": 0.8236733779231141
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 0.9076923076923077,
+          "low": 0.8307692307692308,
+          "high": 0.9692307692307692
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.6886294075720095,
+          "low": 0.622838473619459,
+          "high": 0.7504923220369288
+        },
+        "auprc": {
+          "value": 0.08256757246110345,
+          "low": 0.05441105465736352,
+          "high": 0.14250624700249728
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.2608695652173913,
+          "low": 0.17389855072463767,
+          "high": 0.3939393939393939
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.12198649951783991,
+          "low": 0.07311031645486236,
+          "high": 0.31685213402260304
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.6949617266654968,
+          "tp": 63,
+          "fn": 6,
+          "tn": 395,
+          "fp": 1679,
+          "sensitivity": 0.9130434782608695,
+          "specificity": 0.1904532304725169,
+          "accuracy": 0.21371908539430703,
+          "sensitivity_ci": {
+            "value": 0.9130434782608695,
+            "low": 0.8382253577106519,
+            "high": 0.9705988917306052
+          },
+          "specificity_ci": {
+            "value": 0.1904532304725169,
+            "low": 0.17337101156085405,
+            "high": 0.20647113490140004
+          }
+        },
+        "calibration": {
+          "scale": 0.7267950093033929,
+          "bias": -0.25706104485964343,
+          "ece_raw": 0.7138953625172322,
+          "ece_calibrated": 0.6760173829720848,
+          "brier_raw": 0.6385431837317126,
+          "brier_calibrated": 0.5759674753967339,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.30934771280011425,
+          "brier_prior_corrected": 0.23875973097024825
+        }
+      }
+    },
+    "resnet18_s3": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -1.0411826372146606,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.8649951783992286,
+        "low": 0.8500482160077145,
+        "high": 0.8795790054910513
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 0.9710144927536232,
+          "low": 0.927536231884058,
+          "high": 1.0
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.8743961352657005,
+          "low": 0.8593012756474295,
+          "high": 0.8887158324458644
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.7788461538461539,
+          "low": 0.7163461538461539,
+          "high": 0.8365384615384616
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 0.9642857142857143,
+          "low": 0.896551724137931,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.8636363636363636,
+          "low": 0.8486692375956192,
+          "high": 0.8780619126572117
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 0.9692307692307692,
+          "low": 0.9230769230769231,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.6766732352242394,
+          "low": 0.6095848050753079,
+          "high": 0.741423471035815
+        },
+        "auprc": {
+          "value": 0.10812089671570295,
+          "low": 0.060935809214412356,
+          "high": 0.18549090881696875
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.2463768115942029,
+          "low": 0.15625,
+          "high": 0.3651073105298456
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.1581485053037609,
+          "low": 0.08592998397815936,
+          "high": 0.22313253012048195
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -1.0411826372146606,
+          "tp": 67,
+          "fn": 2,
+          "tn": 280,
+          "fp": 1794,
+          "sensitivity": 0.9710144927536232,
+          "specificity": 0.13500482160077146,
+          "accuracy": 0.16192253849743352,
+          "sensitivity_ci": {
+            "value": 0.9710144927536232,
+            "low": 0.9268203012912483,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.13500482160077146,
+            "low": 0.120870628858258,
+            "high": 0.15041412985667899
+          }
+        },
+        "calibration": {
+          "scale": 0.7008104613901918,
+          "bias": -0.17150891355877906,
+          "ece_raw": 0.7145295201111168,
+          "ece_calibrated": 0.6784512757957119,
+          "brier_raw": 0.6315495455238108,
+          "brier_calibrated": 0.5669970155978694,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.2693930718891655,
+          "brier_prior_corrected": 0.19680362423741424
+        }
+      }
+    },
+    "resnet18_ring_s1": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -0.525745689868927,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.8211186113789778,
+        "low": 0.8040303359367387,
+        "high": 0.8373565838448932
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 0.5,
+          "low": 0.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 0.9855072463768116,
+          "low": 0.9565217391304348,
+          "high": 1.0
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.8250134192163178,
+          "low": 0.8068669527896996,
+          "high": 0.8419647624132408
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.7884615384615384,
+          "low": 0.7307692307692307,
+          "high": 0.8461538461538461
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 0.9642857142857143,
+          "low": 0.896551724137931,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.8191593352883676,
+          "low": 0.8028194384892153,
+          "high": 0.8364275454778741
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 0.9846153846153847,
+          "low": 0.9538461538461539,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.6861417410870264,
+          "low": 0.6259302630890935,
+          "high": 0.7433304238376081
+        },
+        "auprc": {
+          "value": 0.08850845133904252,
+          "low": 0.05348216291997944,
+          "high": 0.16335370155523335
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.21739130434782608,
+          "low": 0.1232876712328767,
+          "high": 0.3283582089552239
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.22999035679845714,
+          "low": 0.17594818335785045,
+          "high": 0.3213686924463198
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.525745689868927,
+          "tp": 68,
+          "fn": 1,
+          "tn": 371,
+          "fp": 1703,
+          "sensitivity": 0.9855072463768116,
+          "specificity": 0.17888138862102218,
+          "accuracy": 0.2048530097993467,
+          "sensitivity_ci": {
+            "value": 0.9855072463768116,
+            "low": 0.95,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.17888138862102218,
+            "low": 0.1627107664530401,
+            "high": 0.1953716606733384
+          }
+        },
+        "calibration": {
+          "scale": 0.7134073219367393,
+          "bias": -0.3256471672488545,
+          "ece_raw": 0.7343646691099008,
+          "ece_calibrated": 0.6863075177604443,
+          "brier_raw": 0.6622512624437584,
+          "brier_calibrated": 0.5871913552228304,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.3114878568560395,
+          "brier_prior_corrected": 0.23731207627924467
+        }
+      }
+    },
+    "resnet18_ring_s2": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -1.0704424381256104,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.8625843780135005,
+        "low": 0.8477805307662721,
+        "high": 0.8772775253472657
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 0.9710144927536232,
+          "low": 0.927536231884058,
+          "high": 1.0
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.870101986044015,
+          "low": 0.85422073889512,
+          "high": 0.8850718112818677
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.7932692307692307,
+          "low": 0.7307692307692307,
+          "high": 0.8509615384615384
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.8607038123167156,
+          "low": 0.8454358144376226,
+          "high": 0.8753044923183166
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 0.9692307692307692,
+          "low": 0.9230769230769231,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.6627884225678868,
+          "low": 0.6018775560185541,
+          "high": 0.7248908296488535
+        },
+        "auprc": {
+          "value": 0.0743389407514226,
+          "low": 0.04858707912731265,
+          "high": 0.12873763918095124
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.2318840579710145,
+          "low": 0.14281512605042015,
+          "high": 0.3424755381604696
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.15284474445515916,
+          "low": 0.11392767867366181,
+          "high": 0.2783807065409128
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -1.0704424381256104,
+          "tp": 67,
+          "fn": 2,
+          "tn": 285,
+          "fp": 1789,
+          "sensitivity": 0.9710144927536232,
+          "specificity": 0.1374156219864995,
+          "accuracy": 0.16425571628558097,
+          "sensitivity_ci": {
+            "value": 0.9710144927536232,
+            "low": 0.9285714285714286,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.1374156219864995,
+            "low": 0.12289050081780277,
+            "high": 0.15218672426967558
+          }
+        },
+        "calibration": {
+          "scale": 0.7879472793812506,
+          "bias": 0.01591881685819597,
+          "ece_raw": 0.7177151172696001,
+          "ece_calibrated": 0.7126816736788486,
+          "brier_raw": 0.6367319487340982,
+          "brier_calibrated": 0.6161936407595634,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.362306290104515,
+          "brier_prior_corrected": 0.29217781314374663
+        }
+      }
+    },
+    "resnet18_ring_s3": {
+      "n_melanoma": 69,
+      "n_benign": 2074,
+      "n_other": 1,
+      "logit_threshold": -0.7083884477615356,
+      "benign_called_malignant": {
+        "n": 2074,
+        "value": 0.8678881388621023,
+        "low": 0.8526007719235508,
+        "high": 0.8823835350579247
+      },
+      "by_diagnosis": {
+        "Atypical melanocytic neoplasm": {
+          "label": -1,
+          "n": 1,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Collision - Only benign proliferations": {
+          "label": 0,
+          "n": 2,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Epidermal nevus": {
+          "label": 0,
+          "n": 1,
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "Melanoma": {
+          "label": 1,
+          "n": 69,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "Nevus": {
+          "label": 0,
+          "n": 1863,
+          "value": 0.8749329039184112,
+          "low": 0.8591305906816187,
+          "high": 0.8888903791130185
+        },
+        "Seborrheic keratosis": {
+          "label": 0,
+          "n": 208,
+          "value": 0.8076923076923077,
+          "low": 0.75,
+          "high": 0.8605769230769231
+        }
+      },
+      "rings": {
+        "ringed_rate_melanoma": 0.057971014492753624,
+        "ringed_rate_benign": 0.013500482160077145,
+        "benign_ringed_called_malignant": {
+          "n": 28,
+          "value": 0.9642857142857143,
+          "low": 0.8846153846153846,
+          "high": 1.0
+        },
+        "benign_plain_called_malignant": {
+          "n": 2046,
+          "value": 0.8665689149560117,
+          "low": 0.8519235672565576,
+          "high": 0.8810572687224669
+        },
+        "melanoma_ringed_called_malignant": {
+          "n": 4,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "melanoma_plain_called_malignant": {
+          "n": 65,
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "headline": {
+        "n_test": 2143,
+        "n_positive": 69,
+        "auroc": {
+          "value": 0.6692591505597251,
+          "low": 0.6106583938110021,
+          "high": 0.7302353442012974
+        },
+        "auprc": {
+          "value": 0.07796403068382873,
+          "low": 0.04994249402839828,
+          "high": 0.14113548259641479
+        },
+        "sensitivity_at_0.90_specificity": {
+          "value": 0.21739130434782608,
+          "low": 0.12194297956493078,
+          "high": 0.328125
+        },
+        "specificity_at_0.95_sensitivity": {
+          "value": 0.22661523625843782,
+          "low": 0.15110614107366657,
+          "high": 0.2917138859309784
+        },
+        "operating_point": {
+          "chosen_on": "validation",
+          "target_sensitivity": 0.95,
+          "logit_threshold": -0.7083884477615356,
+          "tp": 69,
+          "fn": 0,
+          "tn": 274,
+          "fp": 1800,
+          "sensitivity": 1.0,
+          "specificity": 0.13211186113789777,
+          "accuracy": 0.16005599626691555,
+          "sensitivity_ci": {
+            "value": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "specificity_ci": {
+            "value": 0.13211186113789777,
+            "low": 0.11773255813953488,
+            "high": 0.14581503709679736
+          }
+        },
+        "calibration": {
+          "scale": 0.7751933331355637,
+          "bias": -0.27971476440010956,
+          "ece_raw": 0.7541108467264639,
+          "ece_calibrated": 0.7131103811890867,
+          "brier_raw": 0.6755479008711279,
+          "brier_calibrated": 0.6146441477444669,
+          "validation_prevalence": 0.47883211678832116,
+          "external_prevalence": 0.032197853476434904,
+          "ece_prior_corrected": 0.3392201069905985,
+          "brier_prior_corrected": 0.2647775778654068
+        }
+      }
+    }
+  },
+  "seeds": {
+    "arms": {
+      "resnet18": [
+        "resnet18",
+        "resnet18_s1",
+        "resnet18_s2",
+        "resnet18_s3"
+      ],
+      "resnet18_ring": [
+        "resnet18_ring",
+        "resnet18_ring_s1",
+        "resnet18_ring_s2",
+        "resnet18_ring_s3"
+      ]
+    },
+    "metrics": {
+      "AUROC, melanoma against benign": {
+        "resnet18": {
+          "n": 4,
+          "mean": 0.6900112504018,
+          "sd": 0.013393499182841566,
+          "min": 0.6766732352242394,
+          "max": 0.7085517029334899,
+          "values": [
+            0.6861906558774614,
+            0.7085517029334899,
+            0.6886294075720095,
+            0.6766732352242394
+          ]
+        },
+        "resnet18_ring": {
+          "n": 4,
+          "mean": 0.6810703254929913,
+          "sd": 0.01936951786067523,
+          "min": 0.6627884225678868,
+          "max": 0.7060919877573267,
+          "values": [
+            0.7060919877573267,
+            0.6861417410870264,
+            0.6627884225678868,
+            0.6692591505597251
+          ]
+        },
+        "resnet18_ring_minus_resnet18": {
+          "value": -0.008940924908808712,
+          "low": -0.03864566133193398,
+          "high": 0.020763811514316555
+        }
+      },
+      "Sensitivity at the validation threshold": {
+        "resnet18": {
+          "n": 4,
+          "mean": 0.9420289855072463,
+          "sd": 0.023666567563122506,
+          "min": 0.9130434782608695,
+          "max": 0.9710144927536232,
+          "values": [
+            0.9420289855072463,
+            0.9420289855072463,
+            0.9130434782608695,
+            0.9710144927536232
+          ]
+        },
+        "resnet18_ring": {
+          "n": 4,
+          "mean": 0.9818840579710145,
+          "sd": 0.013875755184874479,
+          "min": 0.9710144927536232,
+          "max": 1.0,
+          "values": [
+            0.9710144927536232,
+            0.9855072463768116,
+            0.9710144927536232,
+            1.0
+          ]
+        },
+        "resnet18_ring_minus_resnet18": {
+          "value": 0.03985507246376818,
+          "low": 0.0042508993838901304,
+          "high": 0.07545924554364623
+        }
+      },
+      "Specificity at the validation threshold": {
+        "resnet18": {
+          "n": 4,
+          "mean": 0.1914175506268081,
+          "sd": 0.04013433598593522,
+          "min": 0.13500482160077146,
+          "max": 0.22131147540983606,
+          "values": [
+            0.22131147540983606,
+            0.218900675024108,
+            0.1904532304725169,
+            0.13500482160077146
+          ]
+        },
+        "resnet18_ring": {
+          "n": 4,
+          "mean": 0.14995178399228543,
+          "sd": 0.020931893801252814,
+          "min": 0.13211186113789777,
+          "max": 0.17888138862102218,
+          "values": [
+            0.15139826422372227,
+            0.17888138862102218,
+            0.1374156219864995,
+            0.13211186113789777
+          ]
+        },
+        "resnet18_ring_minus_resnet18": {
+          "value": -0.04146576663452267,
+          "low": -0.101554315970003,
+          "high": 0.018622782700957664
+        }
+      },
+      "Benign called malignant, no ring": {
+        "resnet18": {
+          "n": 4,
+          "mean": 0.8064516129032259,
+          "sd": 0.040683583985742754,
+          "min": 0.7761485826001955,
+          "max": 0.8636363636363636,
+          "values": [
+            0.7761485826001955,
+            0.7785923753665689,
+            0.8074291300097751,
+            0.8636363636363636
+          ]
+        },
+        "resnet18_ring": {
+          "n": 4,
+          "mean": 0.8484848484848485,
+          "sd": 0.02111301179516633,
+          "min": 0.8191593352883676,
+          "max": 0.8665689149560117,
+          "values": [
+            0.8475073313782991,
+            0.8191593352883676,
+            0.8607038123167156,
+            0.8665689149560117
+          ]
+        },
+        "resnet18_ring_minus_resnet18": {
+          "value": 0.04203323558162264,
+          "low": -0.018872796330475165,
+          "high": 0.10293926749372045
+        }
+      },
+      "Benign called malignant, ringed": {
+        "resnet18": {
+          "n": 4,
+          "mean": 0.9642857142857143,
+          "sd": 0.0,
+          "min": 0.9642857142857143,
+          "max": 0.9642857142857143,
+          "values": [
+            0.9642857142857143,
+            0.9642857142857143,
+            0.9642857142857143,
+            0.9642857142857143
+          ]
+        },
+        "resnet18_ring": {
+          "n": 4,
+          "mean": 0.9642857142857143,
+          "sd": 0.0291605921759902,
+          "min": 0.9285714285714286,
+          "max": 1.0,
+          "values": [
+            0.9285714285714286,
+            0.9642857142857143,
+            1.0,
+            0.9642857142857143
+          ]
+        },
+        "resnet18_ring_minus_resnet18": {
+          "value": 0.0,
+          "low": -0.046401009415182506,
+          "high": 0.046401009415182506
+        }
+      }
+    }
+  }
+}

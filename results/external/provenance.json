@@ -1,0 +1,106 @@
+{
+  "max_hash_distance": 10,
+  "collections": {
+    "ham10000": {
+      "n_images": 10015,
+      "melanoma": 1113,
+      "melanoma_in_training_dataset": 1113,
+      "benign": 8061,
+      "benign_in_training_dataset": 1
+    },
+    "isic2018_task1": {
+      "n_images": 2594,
+      "melanoma": 519,
+      "melanoma_in_training_dataset": 519,
+      "benign": 2074,
+      "benign_in_training_dataset": 1
+    },
+    "hiba": {
+      "n_images": 1270,
+      "melanoma": 194,
+      "melanoma_in_training_dataset": 0,
+      "benign": 691,
+      "benign_in_training_dataset": 0
+    }
+  },
+  "training_dataset": {
+    "train_malignant": {
+      "n": 3935,
+      "ham10000": 935,
+      "isic2018_task1": 449,
+      "hiba": 0
+    },
+    "train_benign": {
+      "n": 4284,
+      "ham10000": 1,
+      "isic2018_task1": 0,
+      "hiba": 0
+    },
+    "val_malignant": {
+      "n": 656,
+      "ham10000": 178,
+      "isic2018_task1": 69,
+      "hiba": 0
+    },
+    "val_benign": {
+      "n": 714,
+      "ham10000": 0,
+      "isic2018_task1": 0,
+      "hiba": 0
+    },
+    "test_malignant": {
+      "n": 500,
+      "ham10000": 0,
+      "isic2018_task1": 0,
+      "hiba": 0
+    },
+    "test_benign": {
+      "n": 500,
+      "ham10000": 0,
+      "isic2018_task1": 1,
+      "hiba": 0
+    }
+  },
+  "models": {
+    "circularity": {
+      "validation_auroc": 0.5329953627792581,
+      "validation_auroc_without_traced_images": 0.5410374418716142,
+      "test_auroc": 0.567456,
+      "validation_sensitivity_traced_melanoma": 0.9595141700404858,
+      "validation_sensitivity_other_melanoma": 0.9462102689486552,
+      "test_sensitivity": 0.942
+    },
+    "linear_probe": {
+      "validation_auroc": 0.9787418015986882,
+      "validation_auroc_without_traced_images": 0.9735845438419867,
+      "test_auroc": 0.9654840000000001,
+      "validation_sensitivity_traced_melanoma": 0.97165991902834,
+      "validation_sensitivity_other_melanoma": 0.9388753056234719,
+      "test_sensitivity": 0.916
+    },
+    "simple_cnn": {
+      "validation_auroc": 0.9807999419279907,
+      "validation_auroc_without_traced_images": 0.9770979296364022,
+      "test_auroc": 0.9676879999999999,
+      "validation_sensitivity_traced_melanoma": 0.9838056680161943,
+      "validation_sensitivity_other_melanoma": 0.9315403422982885,
+      "test_sensitivity": 0.912
+    },
+    "resnet18": {
+      "validation_auroc": 0.9904714934754391,
+      "validation_auroc_without_traced_images": 0.9871518289467376,
+      "test_auroc": 0.98086,
+      "validation_sensitivity_traced_melanoma": 0.9757085020242915,
+      "validation_sensitivity_other_melanoma": 0.9364303178484108,
+      "test_sensitivity": 0.906
+    },
+    "resnet18_ring": {
+      "validation_auroc": 0.9879265730682517,
+      "validation_auroc_without_traced_images": 0.9832754617739515,
+      "test_auroc": 0.9811679999999999,
+      "validation_sensitivity_traced_melanoma": 0.9919028340080972,
+      "validation_sensitivity_other_melanoma": 0.9266503667481663,
+      "test_sensitivity": 0.932
+    }
+  }
+}

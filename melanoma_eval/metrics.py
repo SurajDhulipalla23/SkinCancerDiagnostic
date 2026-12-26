@@ -126,19 +126,35 @@ class Interval:
         return {"value": self.value, "low": self.low, "high": self.high}
 
 
-def resampling_units(n: int, groups=None) -> list[np.ndarray]:
-    """Index arrays that are resampled together: single rows, or whole groups."""
+@dataclass(frozen=True)
+class Units:
+    """Rows that are resampled together, stored flat: unit u is flat[starts[u] : starts[u] + sizes[u]]."""
+
+    flat: np.ndarray
+    starts: np.ndarray
+    sizes: np.ndarray
+
+    def __len__(self) -> int:
+        return len(self.sizes)
+
+
+def resampling_units(n: int, groups=None) -> Units:
+    """The units a bootstrap draws: single rows, or whole groups."""
     if groups is None:
-        return [np.array([i]) for i in range(n)]
+        return Units(np.arange(n), np.arange(n), np.ones(n, dtype=int))
     groups = np.asarray(groups)
     order = np.argsort(groups, kind="stable")
     _, starts = np.unique(groups[order], return_index=True)
-    return np.split(order, starts[1:])
+    return Units(order, starts, np.diff(np.append(starts, n)))
 
 
-def resample(units: list[np.ndarray], rng: np.random.Generator) -> np.ndarray:
+def resample(units: Units, rng: np.random.Generator) -> np.ndarray:
+    """Row indices of one bootstrap draw: as many units as there are, with replacement."""
     pick = rng.integers(0, len(units), len(units))
-    return np.concatenate([units[i] for i in pick])
+    sizes = units.sizes[pick]
+    ends = np.cumsum(sizes)
+    within = np.arange(ends[-1]) - np.repeat(ends - sizes, sizes)  # position of each row inside its unit
+    return units.flat[np.repeat(units.starts[pick], sizes) + within]
 
 
 def bootstrap_ci(
