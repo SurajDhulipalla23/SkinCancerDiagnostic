@@ -1,14 +1,18 @@
+# Exact versions the results in this repository were produced with (Python 3.12).
+# `pip install -e .` uses the looser ranges in pyproject.toml instead.
+
 # Evaluation pipeline (melanoma_eval)
-torch
-torchvision
-scikit-learn
-scipy
-numpy
-pandas
-pillow
-opencv-python-headless
-matplotlib
-pytest
+torch==2.16.0
+torchvision==0.29.2
+scikit-learn==1.10.0
+scipy==1.18.1
+numpy==2.5.5
+pandas==3.1.2
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+matplotlib==3.11.2
+joblib==1.6.0
+pytest==9.2.0
 
 # Instrument control (scanner.py); real acquisition also needs the NI-DAQmx driver
-nidaqmx
+nidaqmx==1.7.0

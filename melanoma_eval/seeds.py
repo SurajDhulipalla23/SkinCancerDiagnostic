@@ -23,8 +23,8 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
-# label -> path into one model's entry in vignette.json. Labels starting with
-# "Test AUROC" are printed as AUROC, the rest as percentages.
+# label -> path into one model's entry in vignette.json. Labels containing
+# "AUROC" are printed as AUROC, the rest as percentages.
 METRICS = {
     "Test AUROC, all images": ("test", "auroc_all"),
     "Test AUROC, ring-free images": ("test", "auroc_without_vignetted", "value"),
@@ -71,11 +71,18 @@ def difference(a, b) -> dict:
     return out
 
 
-def build(models: dict, arms: dict[str, list[str]]) -> dict:
+def build(models: dict, arms: dict[str, list[str]], metrics: dict | None = None) -> dict:
+    """Each metric's spread across seeds per arm, and each arm's difference from the first.
+
+    A metric that some run lacks is left out, for example an AUROC on a set with one class.
+    """
     report = {"arms": arms, "metrics": {}}
     reference = next(iter(arms))
-    for label, path in METRICS.items():
-        values = {arm: [lookup(models[run], path) for run in runs] for arm, runs in arms.items()}
+    for label, path in (METRICS if metrics is None else metrics).items():
+        try:
+            values = {arm: [lookup(models[run], path) for run in runs] for arm, runs in arms.items()}
+        except (KeyError, TypeError):
+            continue
         report["metrics"][label] = {
             **{arm: summarise(v) for arm, v in values.items()},
             **{
@@ -87,18 +94,23 @@ def build(models: dict, arms: dict[str, list[str]]) -> dict:
     return report
 
 
+def parse_arms(specs) -> dict[str, list[str]]:
+    """["name=run,run", ...] from the command line as {name: [run, ...]}."""
+    return {name: runs.split(",") for name, runs in (spec.split("=", 1) for spec in specs)}
+
+
 def markdown(report: dict) -> str:
     arms = list(report["arms"])
     reference = arms[0]
     seeds = {arm: len(runs) for arm, runs in report["arms"].items()}
 
     def fmt(label: str, s: dict) -> str:
-        if label.startswith("Test AUROC"):
+        if "AUROC" in label:
             return f"{s['mean']:.3f} ± {s['sd']:.3f} ({s['min']:.3f}-{s['max']:.3f})"
         return f"{100 * s['mean']:.1f}% ± {100 * s['sd']:.1f} ({100 * s['min']:.1f}-{100 * s['max']:.1f}%)"
 
     def diff(label: str, d: dict) -> str:
-        scale, digits, unit = (1, 3, "") if label.startswith("Test AUROC") else (100, 1, " points")
+        scale, digits, unit = (1, 3, "") if "AUROC" in label else (100, 1, " points")
         text = f"{scale * d['value']:+.{digits}f}"
         if "low" in d:
             text += f" ({scale * d['low']:+.{digits}f} to {scale * d['high']:+.{digits}f})"
@@ -130,7 +142,7 @@ def main() -> None:
     parser.add_argument("--out", default="results")
     args = parser.parse_args()
 
-    arms = {name: runs.split(",") for name, runs in (spec.split("=", 1) for spec in args.arm)}
+    arms = parse_arms(args.arm)
     report = build(json.loads(Path(args.vignette).read_text())["models"], arms)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
